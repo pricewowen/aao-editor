@@ -1,0 +1,7 @@
+php.exe
+php8.dll
+libsqlite3.dll
+ext/php_sqlite3.dll
+ext/php_mbstring.dll
+license.txt
+readme-redist-bins.txt

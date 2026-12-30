@@ -1,4 +1,10 @@
 {
+"language_fr" : "Français",
+"language_en" : "English",
+"language_es" : "Español",
+"language_zh" : "中文",
+"language_de" : "Deutsch",
+
 "trial_manager" : "Trial manager",
 
 "own_trials" : "Your trials",

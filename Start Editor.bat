@@ -34,7 +34,7 @@ echo The trial editor is running at %URL%
 echo Keep this window open while you work. Close it to stop.
 echo.
 start "" /b cmd /c "ping -n 2 127.0.0.1 >nul & start "" "%URL%""
-php\php.exe -q -S 127.0.0.1:%PORT% -t app local\router.php
+php\php.exe -q -d "error_log=%~dp0php\errors.log" -S 127.0.0.1:%PORT% -t app local\router.php
 echo The editor has stopped.
 
 :failed

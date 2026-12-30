@@ -1,0 +1,9 @@
+# Downloaded by Start Editor.bat
+/php/
+
+# Your own trials and their backups
+/trials/
+/backups/
+
+# Built by local/make-release.ps1
+/release/

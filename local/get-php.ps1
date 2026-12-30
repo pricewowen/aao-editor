@@ -15,8 +15,13 @@ try {
     Invoke-WebRequest "$base/$($build.path)" -OutFile "$tmp\php.zip" -UseBasicParsing
     if ((Get-FileHash "$tmp\php.zip" -Algorithm SHA256).Hash -ne $build.sha256) { throw 'The download is damaged (checksum mismatch).' }
     Expand-Archive "$tmp\php.zip" "$tmp\php"
-    Copy-Item "$root\local\php.ini" "$tmp\php\php.ini"
-    Move-Item "$tmp\php" "$root\php"
+    # Keep only the files the editor uses.
+    foreach ($file in Get-Content "$PSScriptRoot\php-files.txt" | Where-Object { $_ }) {
+        New-Item -ItemType Directory -Force (Split-Path "$tmp\keep\$file") | Out-Null
+        Copy-Item "$tmp\php\$file" "$tmp\keep\$file"
+    }
+    Copy-Item "$PSScriptRoot\php.ini" "$tmp\keep\php.ini"
+    Move-Item "$tmp\keep" "$root\php"
     Write-Host "PHP $($release.version) is ready."
 } catch {
     Write-Host "Could not get PHP: $_" -ForegroundColor Red
