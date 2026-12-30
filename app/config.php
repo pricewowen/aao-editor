@@ -49,13 +49,8 @@ function getCfg($str, $language='PHP')
 			'de' => 0
 		),
 
-		// Topic ID for case rules
-		'case_rules' => array(
-			'fr' => 0,
-			'en' => 0,
-			'es' => 0,
-			'de' => 0
-		),
+		// Forum topic of the website's case rules: none offline, which hides the checkbox
+		'case_rules' => null,
 
 		// Backup and archive management
 		'backups_auto_max_num' => 5,

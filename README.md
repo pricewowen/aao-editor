@@ -1,44 +1,119 @@
 # AAO Editor
 
-An offline copy of the trial editor from [Ace Attorney Online](https://aaonline.fr),
-for making and playing trials on a Windows PC without the website.
+The trial editor and player from [Ace Attorney Online](https://aaonline.fr) (AAO), set
+up to run on a Windows PC without the website.
 
-## Getting started
+> [!NOTE]
+> This is a free, non-profit fan project. It is unofficial and not affiliated with
+> Capcom or the Ace Attorney Online team.
 
-1. Double-click `Start Editor.bat`. The first start downloads PHP (about 30 MB), so
-   it needs the internet once.
-2. The editor opens in your browser at <http://127.0.0.1:8123/manager.php>.
-3. To stop it, close the black window.
+[Quick start](#quick-start) ·
+[What works offline](#what-works-offline) ·
+[Your trials](#your-trials) ·
+[Troubleshooting](#troubleshooting) ·
+[Credits](#credits)
 
-If PHP cannot start, install the
-[Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+## Overview
 
-## Folders
+AAO is a fan-run website for making, sharing and playing courtroom adventures. Its
+editor normally needs the website to be up. This project runs the same editor and player
+on your own computer, so you can keep working when the site is down or you have no
+connection.
 
-| Folder | Contents |
+- **Simple to run.** Double-click one file. There is no web server or database to set up.
+- **Local.** Your trials are saved as files on your PC, and only your PC can open the editor.
+- **Backed up.** The last 20 versions of your trials are kept automatically.
+- **No ads or tracking.** The website's ad and analytics scripts are blocked.
+
+## Quick start
+
+You need 64-bit Windows. The first start may also need the internet, to download PHP.
+
+1. Download this repository and unzip it wherever you like.
+2. Double-click **`Start Editor.bat`**. If PHP is missing, it downloads a portable copy
+   from php.net (about 30 MB). Nothing is installed system-wide.
+3. The trial manager opens in your browser at <http://localhost:8123/manager.php>.
+4. Under **Create a new trial**, enter a title and create it. Then press **Edit**.
+
+Keep the black window open while you work. To stop, save your trial and close it.
+
+## What works offline
+
+| Feature | Offline? |
 | --- | --- |
-| `app/` | Ace Attorney Online's own code, unchanged except for `config.php` |
-| `local/` | The small files that make it run offline |
-| `trials/` | **Your trials. Keep this folder.** |
-| `backups/` | Copies of your trials (last 20) |
-| `php/` | Portable PHP from php.net. Delete it to download a fresh copy. |
+| Creating, editing, saving and playing trials | Yes |
+| Sprites, backgrounds and sounds included in AAO's code | Yes, a small sample of the site's library |
+| Images and music linked from other websites | Only with an internet connection |
+| The site's full library of default assets | Not included |
+| Forums, accounts, collaboration and publishing | No, these need the website |
 
 ## Your trials
 
-**Backups.** A backup is made at each start if something changed since the last one.
+Everything you write is in `trials/`. **Keep that folder safe.** Each time the editor
+starts, it copies your trials to `backups/` if anything has changed since the last copy.
 
-**Restore a backup.** Stop the editor, then copy everything in the backup folder,
-except `fingerprint`, into `trials/`.
+### Restore a backup
 
-**Bring in a trial from the website.** Create an empty trial here first and note its
-number (`trial_id` in the editor's address). Paste the trial data into
-<http://127.0.0.1:8123/save.php> with that number.
+1. Stop the editor.
+2. Open `backups/` and pick a folder. Each is named after the date and time it was made.
+3. Copy everything in it, except `fingerprint`, into `trials/`.
+4. Start the editor again.
 
-**Asset zip.** Do not extract it over `app/` yourself. It contains its own
-`config.php`, which would replace the one here and hide your trials.
+### Bring in a trial from the website
+
+You need the trial's data, saved from the website while it is up.
+
+1. Create an empty trial here and open it in the editor.
+2. Note its number, shown as `trial_id` in the address bar.
+3. Open <http://localhost:8123/save.php>, enter that number, paste in the trial data and
+   submit.
+
+This replaces whatever is in that trial, so always use an empty one.
+
+## Project layout
+
+| Folder | Contents |
+| --- | --- |
+| `app/` | AAO's own code, with the small changes listed below |
+| `local/` | The files that make it run offline |
+| `trials/` | **Your trials** |
+| `backups/` | Copies of your trials |
+| `php/` | Portable PHP. Delete it to download a fresh copy. |
+
+`app/` is based on the `develop` branch of the
+[AAO Game Creation Engine](https://bitbucket.org/AceAttorneyOnline/aao-game-creation-engine),
+commit `8d6357a`. The changes are:
+
+- `db_op.php`: creating, renaming and deleting trials now works on Windows.
+- `manager.php` and `layout/`: links and options that need the website are hidden.
+- `config.php`: points to the folders used here.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| PHP cannot start | Install the [Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe), then try again. |
+| The page does not load | Run `Start Editor.bat` again and keep its window open. |
+| Characters, backgrounds or music are missing | The trial uses files from the website's library or from a site that is unreachable. |
+| Trials disappeared after adding an asset pack | The pack replaced `app/config.php`. Put back the one from this repository. Your trials are still in `trials/`. |
 
 ## Credits
 
-`app/` comes from the
-[AAO Game Creation Engine](https://bitbucket.org/AceAttorneyOnline/aao-game-creation-engine),
-`develop` branch, commit `8d6357a`.
+Ace Attorney Online was founded in 2006 by **Unas**, its developer and administrator, and
+**Spparrow**, who had the original idea. The editor and player are the work of Unas and
+the AAO contributors. The full team is listed on the editor's **About** page.
+
+Thanks also to **TimeAxis**, whose community guide to running AAO locally led to this setup.
+
+Included third-party work: [howler.js](https://howlerjs.com) (MIT),
+[PHP](https://www.php.net) (see `php/license.txt`) and the
+[PW Extended](https://www.dafont.com/pw-extended.font) font by jeti (personal use only).
+
+## Legal
+
+This project is not sold and earns no money. Ace Attorney and its characters, artwork and
+music are © Capcom Co., Ltd.
+
+The code in `app/` belongs to its authors and came without a license, so this project
+grants no rights to it. If you own something here and want it changed or removed, please
+open an issue.

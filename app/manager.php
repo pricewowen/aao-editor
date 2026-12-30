@@ -203,17 +203,6 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 	</section>
 	
 	<section>
-		<h2><?php el('collaborating_trials'); ?></h2>
-<?php
-$user_collab_trials = TrialSearchQuery::searchFor()
-	->collabsId()->has(UserDataHandler::getCurrentUser()->getId())
-	->getAll();
-
-layoutStructuredTrialList(buildStructuredTrialList($user_collab_trials));
-?>
-	</section>
-	
-	<section>
 		<h2><?php el('trial_create'); ?></h2>
 		
 		<form method="get" action="db_op.php">
@@ -451,54 +440,6 @@ if(isset($_GET['edit_trial_id']))
 		</label>
 		
 		<input type="submit" class="big" value="<?php el('save');?>" />
-	</form>
-	</div>
-	
-	<div class="column c2">
-	<h2><?php el('trial_collabs');?></h2>
-<?php
-			$collabs = $trial->getCollaborators();
-			foreach($collabs as $collab)
-			{
-				echoUserLink($collab);
-?>
-				<a class="delete button" href="<?php echoDbOpEditTrialUrl($trial); ?>&amp;operations[removeCollaborator][]=<?php e($collab->getId()); ?>">×</a><br />
-<?php
-			}
-?>
-
-	<form method="get" action="db_op.php">
-		<input type="hidden" name="user_session_id" value="<?php e($user->data['session_id']); ?>" />
-		<input type="hidden" name="redirect" value="<?php e(getCurrentPageRedirectUrl()); ?>" />
-		<input type="hidden" name="mode" value="edit_trial" />
-		<input type="hidden" name="trial_id" value="<?php eu($trial->getId()); ?>" />
-		
-		<?php el('trial_add_collab');?>
-		<input class="user-input" type="number" name="operations[addCollaborator][]" />
-		<input type="submit" value="→" />
-	</form>
-	
-	<h2><?php el('trial_playtesters');?></h2>
-<?php
-			$playtesters = $trial->getPlaytesters();
-			foreach($playtesters as $playtester)
-			{
-				echoUserLink($playtester);
-?>
-				<a class="delete button" href="<?php echoDbOpEditTrialUrl($trial); ?>&amp;operations[removePlaytester][]=<?php e($playtester->getId()); ?>">×</a><br />
-<?php
-			}
-?>
-
-	<form method="get" action="db_op.php">
-		<input type="hidden" name="user_session_id" value="<?php e($user->data['session_id']); ?>" />
-		<input type="hidden" name="redirect" value="<?php e(getCurrentPageRedirectUrl()); ?>" />
-		<input type="hidden" name="mode" value="edit_trial" />
-		<input type="hidden" name="trial_id" value="<?php eu($trial->getId()); ?>" />
-		
-		<?php el('trial_add_playtester');?>
-		<input class="user-input" type="number" name="operations[addPlaytester][]" />
-		<input type="submit" value="→" />
 	</form>
 	</div>
 	

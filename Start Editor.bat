@@ -3,7 +3,7 @@ setlocal
 title Trial Editor - close this window to stop
 cd /d "%~dp0"
 set PORT=8123
-set URL=http://127.0.0.1:%PORT%/manager.php
+set URL=http://localhost:%PORT%/manager.php
 
 if not exist "php\php.exe" (
     echo First start: getting PHP. This needs the internet once.

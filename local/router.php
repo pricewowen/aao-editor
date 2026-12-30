@@ -14,7 +14,8 @@ if (!in_array($host, $own, true) || ($writes && !in_array($from, ['same-origin',
 // Block the site's ad and analytics scripts. Images and music from other sites still load.
 header("Content-Security-Policy: script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; worker-src 'self' blob:; frame-ancestors 'self'");
 
-if ($path === '/') {
+// The site's home and search pages are not used offline.
+if (in_array($path, ['/', '/index.php', '/search.php'], true)) {
 	header('Location: /manager.php');
 	exit;
 }

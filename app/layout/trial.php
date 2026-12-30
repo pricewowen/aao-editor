@@ -123,9 +123,8 @@ function layout_trialMoreInfo($trial)
 ?>
 		<dt><?php el('trial_sequence');?></dt>
 		<dd>
-			<a href="search.php?search&amp;criteria[sequenceId-is]=<?php eu($sequence->getId()); ?>">
 			<?php e($sequence->getTitle());?>
-			</a>
+
 		</dd>
 <?php
 	}

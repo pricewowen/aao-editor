@@ -18,7 +18,8 @@ function getRedirectionUrl()
 	if(isset($_GET['redirect']))
 	{
 		$url = $_GET['redirect'];
-		$aao_root = dirname($_SERVER['PHP_SELF']);
+		// Offline version: on Windows, dirname() returns a backslash for files at the root
+		$aao_root = str_replace('\\', '/', dirname($_SERVER['PHP_SELF']));
 		if(strpos($url, $aao_root) === 0)
 		{
 			// Redirect to another AAO root page : OK

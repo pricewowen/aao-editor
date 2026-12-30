@@ -88,43 +88,8 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 	<header class="tall s<?php e(rand(1, 4)); ?>">
 		<h1 id="title"><img src="img/logo.png" alt="Ace Attorney Online" /></h1>
 		
-		<aside id="account" class="controls">
-<?php
-if($user->data['user_id'] != ANONYMOUS)
-{
-?>
-			<a class="button" href="<?php echo append_sid("{$phpbb_root_path}ucp.$phpEx", 'mode=logout', true, $user->session_id); ?>">
-				<?php e(sprintf($user->lang['LOGOUT_USER'], $user->data['username'])); ?>
-			</a>
-<?php	
-}
-else
-{
-?>
-			<a class="button" href="<?php echo append_sid("{$phpbb_root_path}ucp.$phpEx", 'mode=login'); ?>">
-				<?php e($user->lang['LOGIN']); ?>
-			</a>
-			<a class="button" href="<?php echo append_sid("{$phpbb_root_path}ucp.$phpEx", 'mode=register'); ?>">
-				<?php e($user->lang['REGISTER']); ?>
-			</a>
-<?php
-}
-?>
-		</aside>
-		
 		<nav>
-			<a href="index.php"><?php el('home'); ?></a>
-			<a href="search.php"><?php el('search'); ?></a>
-<?php
-if($user->data['user_id'] != ANONYMOUS)
-{
-?>
 			<a href="manager.php"><?php el('manager'); ?></a>
-<?php
-}
-?>
-			<a href="<?php e(getCfg('forum_path')); ?>"><?php el('forums'); ?></a>
-			<a href=""><?php el('help'); ?></a>
 			<a href="about.php"><?php el('about'); ?></a>
 		</nav>
 	</header>
@@ -145,16 +110,6 @@ function layout_footer()
 		</footer>
 	</div>
 	
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-2738679-1', 'auto');
-  ga('send', 'pageview');
-
-</script>
 </body>
 <?php
 }
@@ -168,9 +123,7 @@ function layout_footer()
 function echoUserLink($user)
 {
 ?>
-<a class="user" href="search.php?search&criteria[authorOrCollabsId-has]=<?php eu($user->getId()); ?>"><?php 
-	e($user->getName());
-?></a>
+<span class="user"><?php e($user->getName()); ?></span>
 <?php
 }
 
