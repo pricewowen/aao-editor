@@ -1,0 +1,44 @@
+<?php
+// Runs once at each start: creates the trial database on first use, then backs up all trials.
+$root = dirname(__DIR__);
+$trials = "$root/trials";
+$keep = 20;
+
+foreach (["$trials/backups", "$trials/deleted", "$root/backups"] as $dir) {
+	if (!is_dir($dir) && !mkdir($dir, 0777, true)) {
+		fwrite(STDERR, "Could not create $dir\n");
+		exit(1);
+	}
+}
+if (!file_exists("$trials/trials.sqlite")) {
+	if (glob("$trials/*_*.txt")) {
+		fwrite(STDERR, "trials.sqlite is missing but trial files exist. Restore it from the backups folder.\n");
+		exit(1);
+	}
+	copy(__DIR__ . '/empty-trials.sqlite', "$trials/trials.sqlite") || exit(1);
+}
+
+$files = array_merge(["$trials/trials.sqlite"], glob("$trials/*.txt"));
+$fingerprint = md5(implode('', array_map(fn($f) => basename($f) . md5_file($f), $files)));
+$existing = glob("$root/backups/*", GLOB_ONLYDIR);
+sort($existing);
+$last = end($existing);
+if (count($files) === 1 || ($last && @file_get_contents("$last/fingerprint") === $fingerprint)) {
+	exit(0); // nothing new to back up
+}
+$target = "$root/backups/" . date('Y-m-d_His');
+mkdir($target) || exit(1);
+foreach ($files as $file) {
+	if (!copy($file, $target . '/' . basename($file))) {
+		fwrite(STDERR, "Backup failed for $file\n");
+		exit(1);
+	}
+}
+file_put_contents("$target/fingerprint", $fingerprint);
+echo "Backed up your trials to backups\\" . basename($target) . "\n";
+
+$existing[] = $target;
+foreach (array_slice($existing, 0, max(0, count($existing) - $keep)) as $old) {
+	array_map('unlink', glob("$old/*"));
+	rmdir($old);
+}
