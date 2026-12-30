@@ -193,13 +193,13 @@ class TrialSequenceHandlerV5 extends TrialSequenceHandler
 		$trial1 = $this->getEltAt($pos1);
 		$trial2 = $this->getEltAt($pos2);
 		
-		$query = 'UPDATE ' . TrialMetadataHandlerV5::$DBV5_TRIALS_TABLE . ' as trials1
-				JOIN ' . TrialMetadataHandlerV5::$DBV5_TRIALS_TABLE . ' as trials2
-				ON (trials1.' . TrialMetadataHandlerV5::$DBV5_TRIALS_ID . ' = ' . intval($trial1->getId()) . '
-					AND trials2.' . TrialMetadataHandlerV5::$DBV5_TRIALS_ID . ' = ' . intval($trial2->getId()) . ')
-			SET
-				trials1.' . TrialMetadataHandlerV5::$DBV5_TRIALS_POSITION . ' = trials2.' . TrialMetadataHandlerV5::$DBV5_TRIALS_POSITION . ',
-				trials2.' . TrialMetadataHandlerV5::$DBV5_TRIALS_POSITION . ' = trials1.' . TrialMetadataHandlerV5::$DBV5_TRIALS_POSITION;
+		// Offline version: SQLite has no UPDATE ... JOIN, so write each position from the ones read beforehand
+		$query = 'UPDATE ' . TrialMetadataHandlerV5::$DBV5_TRIALS_TABLE . '
+			SET ' . TrialMetadataHandlerV5::$DBV5_TRIALS_POSITION . ' = CASE ' . TrialMetadataHandlerV5::$DBV5_TRIALS_ID . '
+				WHEN ' . intval($trial1->getId()) . ' THEN ' . intval($this->getDbPositionOf($trial2->getId())) . '
+				ELSE ' . intval($this->getDbPositionOf($trial1->getId())) . '
+			END
+			WHERE ' . TrialMetadataHandlerV5::$DBV5_TRIALS_ID . ' IN (' . intval($trial1->getId()) . ', ' . intval($trial2->getId()) . ')';
 		
 		$this->queries[] = $query;
 	}

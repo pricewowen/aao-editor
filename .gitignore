@@ -7,3 +7,6 @@
 
 # Built by local/make-release.ps1
 /release/
+
+# AAO's default assets, added separately
+/library/

@@ -1,6 +1,6 @@
 @echo off
 setlocal
-title Trial Editor - close this window to stop
+title Ace Attorney Offline Editor - close this window to stop
 cd /d "%~dp0"
 set PORT=8123
 set URL=http://localhost:%PORT%/manager.php
@@ -30,7 +30,7 @@ copy /y "local\php.ini" "php\php.ini" >nul
 php\php.exe local\prepare.php || goto failed
 
 echo.
-echo The trial editor is running at %URL%
+echo Ace Attorney Offline Editor is running at %URL%
 echo Keep this window open while you work. Close it to stop.
 echo.
 start "" /b cmd /c "ping -n 2 127.0.0.1 >nul & start "" "%URL%""

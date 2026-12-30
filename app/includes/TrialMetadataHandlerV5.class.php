@@ -472,11 +472,33 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	}
 	
 	/*
+	 * Offline version: copy a trial that is about to be deleted, whatever its size, unless it is empty.
+	 * If the copy cannot be made, the trial is not deleted.
+	 */
+	private function keepDeletedCopy()
+	{
+		$path = $this->getFilePath();
+		if(!file_exists($path) OR filesize($path) == 0)
+		{
+			return;
+		}
+		
+		$name = trim(mb_substr((string) preg_replace('/[^\p{L}\p{N}]+/u', '-', $this->getTitle()), 0, 60, 'UTF-8'), '-');
+		$copy = getCfg('trialdata_deleted_dir') . ($name === '' ? '' : $name . '_') . $this->getFileName() . '.txt';
+		if(!copy($path, $copy) OR filesize($copy) !== filesize($path))
+		{
+			throw new Exception('error_deleted_copy');
+		}
+	}
+	
+	/*
 	 * Delete this trial
 	 */
 	protected function delete()
 	{
 		global $db;
+		
+		$this->keepDeletedCopy();
 		
 		$auto_backups_file_path = $this->getBackupListFilePath('backups');
 		if(file_exists($auto_backups_file_path))
@@ -500,7 +522,7 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 			unlink($man_backups_file_path);
 		}
 		
-		$this->getTrialFile()->delete(true, $this->getAuthor()->getId() . '_');
+		$this->getTrialFile()->delete();
 		
 		$query = 'DELETE FROM ' . self::$DBV5_TRIALS_TABLE . '
 			WHERE ' . self::$DBV5_TRIALS_ID . '=' . intval($this->trial_id);

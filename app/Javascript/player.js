@@ -100,7 +100,7 @@ function player_init()
 		//Load trial title
 		setNodeTextContents(document.getElementById('title'), trial_information['title']);
 		setNodeTextContents(document.getElementById('author'), trial_information['author']);
-		document.title = trial_information.title + ' - Ace Attorney Online'; // TODO : localise the title
+		document.title = trial_information.title + ' - ' + cfg.site_name;
 		
 		// Setup game variables environment
 		player_status.game_env = new VariableEnvironment(global_env);

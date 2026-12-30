@@ -24,7 +24,7 @@ if($trial)
 }
 else
 {
-	echo 'Ace Attorney Online - Trial Player (Loading)';
+	echo getCfg('site_name') . ' - Trial Player (Loading)';
 }
 ?>
 	</title>

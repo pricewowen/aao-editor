@@ -63,6 +63,7 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 	// Actually display page HTML header if page is displayed
 	
 	$user->add_lang('common');
+	language_load_file('offline');
 	
 ?><!DOCTYPE html>
 <html>
@@ -86,10 +87,11 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 </head>
 <body>
 	<header class="tall s<?php e(rand(1, 4)); ?>">
-		<h1 id="title"><img src="img/logo.png" alt="Ace Attorney Online" /></h1>
+		<h1 id="title"><span class="offline-title"><?php e(getCfg('site_name')); ?></span></h1>
 		
 		<nav>
 			<a href="manager.php"><?php el('manager'); ?></a>
+			<a href="settings.php"><?php el('settings'); ?></a>
 			<a href="about.php"><?php el('about'); ?></a>
 		</nav>
 	</header>
@@ -103,6 +105,8 @@ function layout_footer()
 	//global $db; e($db->sql_num_queries()); // Uncomment to show number of sql queries for debug
 ?>
 		<footer>
+			<p><?php el('offline_credit'); ?></p>
+			
 			<p><?php elr('copyright_aao', array('year' => date('Y'))); ?><br />
 			<?php el('copyright_capcom'); ?></p>
 			

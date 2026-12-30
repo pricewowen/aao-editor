@@ -7,7 +7,7 @@ Offline version: trial data lives in ../trials, outside the served folder
 function getCfg($str, $language='PHP')
 {
 	static $conf = array(
-		'site_name' => "Ace Attorney Online",
+		'site_name' => "Ace Attorney Offline Editor",
 		
 		//Resource directories
 		'picture_dir' => "_test/test_install/resources/images/",
@@ -61,6 +61,21 @@ function getCfg($str, $language='PHP')
 		//Link to forum install
 		'forum_path' => "../local/phpbb/",
 	);
+	
+	// Use AAO's full asset library if it has been added in ../library.
+	// Any of the three folders that is missing falls back to the samples above.
+	static $library_checked = false;
+	if(!$library_checked)
+	{
+		$library_checked = true;
+		foreach(array('picture_dir' => 'images', 'music_dir' => 'music', 'sounds_dir' => 'sounds') as $key => $folder)
+		{
+			if(is_dir(__DIR__ . '/../library/' . $folder))
+			{
+				$conf[$key] = '../library/' . $folder . '/';
+			}
+		}
+	}
 	
 	if($str == 'ALL')
 	{

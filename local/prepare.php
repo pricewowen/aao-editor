@@ -18,9 +18,26 @@ if (!file_exists("$trials/trials.sqlite")) {
 	copy(__DIR__ . '/empty-trials.sqlite', "$trials/trials.sqlite") || exit(1);
 }
 
+// Files of imported cases can be large but never change, so one copy is kept for all backups.
+// A folder that still has its import.log belongs to an import that did not finish.
+foreach (glob("$trials/files/*", GLOB_ONLYDIR) as $folder) {
+	$target = "$root/backups/files/" . basename($folder);
+	if (is_dir($target) || file_exists("$folder/import.log")) {
+		continue;
+	}
+	$part = "$target.part"; // Renamed once complete
+	$done = is_dir($part) || mkdir($part, 0777, true);
+	foreach (glob("$folder/*") as $file) {
+		$done = $done && copy($file, "$part/" . basename($file));
+	}
+	if (!$done || !rename($part, $target)) {
+		fwrite(STDERR, "Could not back up the imported files in $folder. Is the disk full?\n");
+	}
+}
+
 $files = array_merge(["$trials/trials.sqlite"], glob("$trials/*.txt"));
 $fingerprint = md5(implode('', array_map(fn($f) => basename($f) . md5_file($f), $files)));
-$existing = glob("$root/backups/*", GLOB_ONLYDIR);
+$existing = glob("$root/backups/[0-9]*_[0-9]*", GLOB_ONLYDIR);
 sort($existing);
 $last = end($existing);
 if (count($files) === 1 || ($last && @file_get_contents("$last/fingerprint") === $fingerprint)) {

@@ -63,6 +63,11 @@ class db
 		$this->db_file = new SQLite3($db_file_path, SQLITE3_OPEN_READWRITE | SQLITE3_OPEN_CREATE);
 		// OneDrive or antivirus can hold the file for a moment: wait instead of failing.
 		$this->db_file->busyTimeout(5000);
+		// MySQL function used to order the trials of a series: position in a list, starting at 1, or 0
+		$this->db_file->createFunction('FIND_IN_SET', function($value, $list) {
+			$position = array_search((string) $value, explode(',', $list), true);
+			return $position === false ? 0 : $position + 1;
+		}, 2);
 	}
 	
 	public function sql_query($query)

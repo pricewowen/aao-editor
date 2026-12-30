@@ -10,7 +10,7 @@ includeScript('includes/trialdata_constants.php');
 includeScript('includes/default_values.php');
 
 header('Content-type: text/javascript; charset=UTF-8');
-header('Cache-Control: max-age=7200');
+header('Cache-Control: no-cache'); // so that a library added later shows up at once
 
 ?>
 /*

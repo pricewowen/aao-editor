@@ -190,6 +190,15 @@ if(UserDataHandler::getCurrentUser()->isActive())
 ?>
 <section>
 	<h1><?php el('trial_manager'); ?></h1>
+<?php
+	// Offline version: the name that comes with the empty trial database
+	if(UserDataHandler::getCurrentUser()->getName() === 'TestUser')
+	{
+?>
+	<p><?php el('settings_name_unset'); ?> <a class="button" href="settings.php"><?php el('settings_name_set'); ?></a></p>
+<?php
+	}
+?>
 	
 	<section>
 		<h2><?php el('own_trials'); ?></h2>
@@ -200,6 +209,12 @@ $user_author_trials = TrialSearchQuery::searchFor()
 
 layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 ?>
+	</section>
+	
+	<section>
+		<h2><?php el('import_title'); ?></h2>
+		<p><?php el('import_summary'); ?></p>
+		<p class="centered"><a class="big button" href="import.php"><?php el('import_title'); ?></a></p>
 	</section>
 	
 	<section>
@@ -394,6 +409,8 @@ if(isset($_GET['edit_trial_id']))
 ?>
 	<div class="centered">
 		<a href="editor.php?trial_id=<?php eu($trial->getId());?>" class="big edit button"><?php el('open_editor'); ?></a>
+		<a href="export.php?trial_id=<?php eu($trial->getId());?>" class="big button"><?php el('export_title'); ?></a>
+		<a href="export_player.php?trial_id=<?php eu($trial->getId());?>" class="big button"><?php el('player_title'); ?></a>
 	</div>
 <?php
 		}
@@ -445,6 +462,7 @@ if(isset($_GET['edit_trial_id']))
 	
 	<div class="centered">
 		<a href="<?php echoDbOpDeleteTrialUrl($trial); ?>" class="big delete button"><?php el('trial_delete'); ?></a>
+		<p><?php el('delete_copy_help'); ?></p>
 	</div>
 <?php
 		}

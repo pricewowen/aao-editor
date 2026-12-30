@@ -38,6 +38,7 @@ function handleDbOpException($exception)
 {
 	includeScript('layout/common.php');
 	language_load_file('db_op_errors');
+	language_load_file('offline');
 	
 	layout_header();
 	

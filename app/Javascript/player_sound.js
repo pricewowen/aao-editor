@@ -86,6 +86,13 @@ function playSound(sound_id)
 
 function playMusic(music_id)
 {
+	// Offline version: a jump to another trial, or a save made in silence, asks for no music
+	if(music_id == MUSIC_STOP)
+	{
+		stopMusic();
+		return;
+	}
+	
 	if(current_music_id != music_id)
 	{
 		stopMusic();

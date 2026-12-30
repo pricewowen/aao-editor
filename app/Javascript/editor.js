@@ -26,7 +26,7 @@ Modules.load(new Object({
 			Languages.setMainLanguage(trial_information.language);
 		}
 		
-		Languages.requestFiles(['common', 'editor', 'places', 'popups', 'profiles', 'profiles', 'evidence', 'sounds', 'music'], function(){
+		Languages.requestFiles(['common', 'editor', 'places', 'popups', 'profiles', 'profiles', 'evidence', 'sounds', 'music', 'offline'], function(){
 			translateNode(document.body);
 			editor_init();
 		});
@@ -79,7 +79,7 @@ function editor_init()
 		
 		//Load trial title
 		setNodeTextContents(document.getElementById('title'), trial_information['title']);
-		document.title = trial_information.title + ' - Ace Attorney Online'; // TODO : localise the title
+		document.title = trial_information.title + ' - ' + cfg.site_name;
 		
 		//Register events for buttons
 		registerEventHandler(document.getElementById('tab_profiles'), 'click', function()

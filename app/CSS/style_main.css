@@ -227,6 +227,27 @@ header.tall h1 > *
 	vertical-align: middle;
 }
 
+/* Offline version: its name in place of the website's logo */
+.offline-title
+{
+	position: relative;
+	z-index: 1;
+	display: inline-block;
+	max-width: 50%;
+	
+	color: white;
+	font: bold 44px/1.1 Georgia, serif;
+	white-space: normal;
+	text-shadow: 0 0 6px black, 0 0 3px black, 2px 2px 2px black;
+}
+
+@media (orientation: portrait){
+	.offline-title
+	{
+		max-width: 96%;
+	}
+}
+
 /* Gif/png of AA characters, they get scaled down if they pose too much problem for the logo */
 header.tall h1::before,
 header.tall h1::after

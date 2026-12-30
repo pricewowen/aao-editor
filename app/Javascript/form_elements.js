@@ -21,7 +21,7 @@ A form element provides the following events :
 //MODULE DESCRIPTOR
 Modules.load(new Object({
 	name : 'form_elements',
-	dependencies : ['form_select', 'editpanels', 'events', 'objects', 'nodes'],
+	dependencies : ['form_select', 'editpanels', 'events', 'objects', 'nodes', 'language', 'web_links'],
 	init : function() {
 		registerFormElementGenerator('checkbox', createCheckBox);
 		registerFormElementGenerator('boolean', createStringCheckBox);
@@ -378,6 +378,42 @@ function parseUri(uri)
 	}
 }
 
+// Offline version: only accept files that are hosted online, so that a trial also works for other players.
+// The element keeps its last accepted value until a web link is entered.
+function acceptOnlyWebLinks(element)
+{
+	var accepted = '';
+	
+	element.getValue = function()
+	{
+		return accepted;
+	};
+	
+	element.setValueNoCheck = function(new_val)
+	{
+		this.value = new_val;
+		accepted = new_val;
+	};
+	
+	registerEventHandler(element, 'change', function()
+	{
+		var typed = element.value.trim();
+		
+		if(typed === '' || typed === String(accepted) || isWebLink(typed))
+		{
+			element.value = typed;
+			accepted = typed;
+			element.setCustomValidity('');
+		}
+		else
+		{
+			addClass(element, 'bad_value');
+			element.setCustomValidity(l('web_links_only'));
+			element.reportValidity();
+		}
+	}, false);
+}
+
 function createUriInput()
 {
 	var element = createStringInput();
@@ -391,6 +427,8 @@ function createUriInput()
 	}
 	
 	registerEventHandler(element, 'change', checkSyntax, false);
+	
+	acceptOnlyWebLinks(element);
 	
 	return element;
 }
@@ -413,6 +451,8 @@ function createImageUriInput()
 	
 	registerEventHandler(element, 'change', checkSyntax, false);
 	
+	acceptOnlyWebLinks(element);
+	
 	return element;
 }
 
@@ -433,6 +473,8 @@ function createSoundUriInput()
 	}
 	
 	registerEventHandler(element, 'change', checkSyntax, false);
+	
+	acceptOnlyWebLinks(element);
 	
 	return element;
 }
