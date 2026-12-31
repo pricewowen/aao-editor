@@ -1,271 +1,180 @@
-# Ace Attorney Offline Editor
+<div align="center">
 
-The trial editor and player from [Ace Attorney Online](https://aaonline.fr) (AAO), set
-up to run on a Windows PC without the website. Offline editor by **Owen Price**.
+<h1><img src="app/img/title_offline.svg" alt="Ace Attorney Offline Editor" width="480"></h1>
 
-> [!NOTE]
-> This is a free, non-profit fan project. It is unofficial and not affiliated with
-> Capcom or the Ace Attorney Online team.
+**Portable offline version of the [Ace Attorney Online](https://aaonline.fr) trial editor.**
 
-[Quick start](#quick-start) ·
-[What works offline](#what-works-offline) ·
+Offline editor by **Owen Price**
+
+[Get started](#get-started) ·
 [Your trials](#your-trials) ·
-[Updating](#updating) ·
-[Troubleshooting](#troubleshooting) ·
+[Share and import](#share-and-import) ·
+[Help](#help) ·
 [Credits](#credits)
 
-## Overview
+</div>
 
-AAO is a fan-run website for making, sharing and playing courtroom adventures. Its
-editor normally needs the website to be up. This project runs the same editor and player
-on your own computer, so you can keep working when the site is down or you have no
-connection.
+---
 
-- **Simple to run.** Double-click one file. There is no web server or database to set up.
-- **Local.** Your trials are saved as files on your PC, and only your PC can open the editor.
-- **Backed up.** The last 20 versions of your trials are kept automatically.
-- **No ads or tracking.** The website's ad and analytics scripts are blocked.
+- **Easy to start.** Unzip it and double-click one file. Nothing gets installed.
+- **The editor you know.** Create, edit and play trials just like on the website.
+- **Saved on your PC.** Your last 20 backups are kept automatically.
+- **Works with others.** Open and make cases for AAO Offline Player, or move a trial to the
+  website.
 
-## Quick start
+> [!NOTE]
+> This is a free, unofficial fan project. It is not affiliated with Capcom or the Ace Attorney
+> Online team.
 
-You need 64-bit Windows and an up-to-date web browser.
+## Get started
 
-1. Download the file ending in `windows-x64.zip` from the
-   [Releases page](https://github.com/pricewowen/aao-editor/releases) and unzip it
-   wherever you like.
-2. Double-click **`Start Editor.bat`**. Windows may warn that the file came from the
-   internet. Nothing is installed system-wide.
-3. The trial manager opens in your browser at <http://localhost:8123/manager.php>.
-4. Open **Settings** and enter your name. It is shown as the author of your trials.
-5. In **Manager**, under **Create a new trial**, enter a title and create it. Then press
-   **Edit**.
+You need a 64-bit Windows PC and an up-to-date web browser.
 
-Keep the black window open while you work. To stop, save your trial and close it.
+1. **Download** the file ending in `windows-x64.zip` from the
+   [Releases page](https://github.com/pricewowen/aao-editor/releases) and unzip it.
+2. **Double-click `Start Editor.bat`.** Windows may warn you that the file came from the
+   internet. The editor then opens in your browser.
+3. **Set your name** in **Settings**. It is shown as the author of your trials.
+4. **Create a trial** in **Manager**. Then press **Edit** and **Open in editor**.
 
-If you download the source code instead, the first start needs the internet. It gets a
-portable copy of PHP from php.net (about 30 MB).
-
-## What works offline
-
-| Feature | Offline? |
-| --- | --- |
-| Creating, editing, saving and playing trials | Yes |
-| Opening cases from AAO Offline Player, and making cases for it | Yes |
-| Sprites, backgrounds and sounds included in AAO's code | Yes, a small sample of the site's library |
-| Custom images and music, linked from other websites | Only with an internet connection |
-| The site's full library of default assets | Not included. You can [add it yourself](#asset-library) |
-| Forums, accounts, collaboration and publishing | No, these need the website |
+> [!IMPORTANT]
+> Keep the black window open while you work. When you are done, save your trial and close that
+> window.
 
 ## Your trials
 
-Everything you write is in `trials/`. **Keep that folder safe.** Each time the editor
-starts, it copies your trials to `backups/` if anything has changed since the last copy.
+Your trials are in the `trials` folder. **Keep it safe.** If anything has changed, the editor
+copies them to the `backups` folder each time it starts.
 
-### Your name
+**Your own images and sounds** must be links to files hosted online. They need an internet
+connection to load.
 
-Set your name and the menu language in **Settings**. You can change them at any time. All
-your trials stay yours and show the new name.
+**AAO's default images and sounds** are not all included, only a small sample. If something
+is missing in a trial, see below.
 
-### Custom files
+<details>
+<summary><b>Add AAO's full set of images and sounds</b></summary>
 
-Custom images and sounds must be links to files hosted online, starting with `http://` or
-`https://`. The editor refuses files on your PC, because they would not load for anyone
-else. AAO's built-in files are not affected. Files that come with an
-[imported case](#import-a-trial-or-a-case) are the one exception.
+<br>
 
-### Asset library
+If you have a copy of AAO's default files, make a folder named `library` next to `trials`. Put
+the `images`, `music` and `sounds` folders inside it, then reload the editor. Don't copy
+anything else that came with them.
 
-The website has a large library of default sprites, backgrounds, music and sounds. It is not
-part of this project. Without it, trials that use those files show blank images and play no
-music.
+</details>
 
-If you have a copy of the library, make a folder named `library` next to `trials/` and put
-its `images`, `music` and `sounds` folders inside:
+<details>
+<summary><b>Get a deleted trial back</b></summary>
 
-```
-library/
-  images/
-  music/
-  sounds/
-```
+<br>
 
-In a copy of AAO's own folders, these three are in `_test/test_install/resources`. Copy only
-those three. Don't copy a `config.php` that comes with them. Reload the editor and the files
-appear in its menus. If one of the three is missing, the included samples are used for it.
+In **Manager**, press **Import** and choose the trial's file from the `trials/deleted` folder.
 
-### Restore a backup
+</details>
 
-1. Stop the editor.
-2. Open `backups/` and pick a folder. Each is named after the date and time it was made,
-   in UTC rather than your local time.
-3. Copy everything in it, except `fingerprint`, into `trials/`.
-4. If images or sounds of an imported case are missing, copy `backups/files/` into `trials/` too.
+<details>
+<summary><b>Restore a backup</b></summary>
+
+<br>
+
+This replaces your current trials with the ones in the backup.
+
+1. Close the editor, and make a copy of your `trials` folder in case you change your mind.
+2. Open `backups` and pick a folder by its date and time. The time is in UTC, so it may differ
+   from your clock.
+3. Copy everything in it into `trials`.
+4. If there is a `backups/files` folder, copy that into `trials` too.
 5. Start the editor again.
 
-### Import a trial or a case
+</details>
 
-In the trial manager, press **Import** and choose a file:
+<details>
+<summary><b>Update to a new version</b></summary>
 
-- A case file (`.aaocase`) from
-  [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player). It can hold one
-  trial, a series or a whole collection.
-- A trial's data (`.txt`), downloaded with **Export for Ace Attorney Online** or kept in
-  `trials/deleted/`.
+<br>
 
-Everything is added as new trials, so the ones you have don't change. If someone else made
-the trial, their name is added to its title.
+1. Close the editor and unzip the new version into a **new** folder.
+2. Copy your `trials` folder into it, and `backups` and `library` if you have them.
+3. Start the new version and check your trials before you delete the old folder.
 
-A case file holds a copy of every image and sound. The import puts the original links back
-where it can. Some links cannot be found again, for example in cases that were first
-downloaded with Ace Attorney Offline (`aaoffline`). Those files are then kept in
-`trials/files/`. They work on your PC, but won't load for other players, so host them online
-and update their links before you publish the trial.
+</details>
 
-The next start copies those files to `backups/files/`, once for all backups. Deleting a trial
-leaves its files in both places.
+## Share and import
 
-### Export for AAO Offline Player
+Save your trial first. The export buttons are in **Manager**, under **Edit**.
 
-1. Save the trial in the editor. In the trial manager, press **Edit**, then
-   **Export for AAO Offline Player**.
-2. If the trial is part of a series, choose whether to include all of it.
-3. Press **Make case file**, then import the file in the player.
-
-The case file includes the built-in images and sounds that the trial uses. Images and music
-linked from websites stay links. The player may list them as failed. Press its **Retry**
-button to download them. To update a case that is already in the player, delete it there
-first.
-
-In a series, the player goes on to the next part even after an ending that is set to do
-nothing. In this editor, the trial just ends there.
-
-### Get a deleted trial back
-
-Deleting a trial leaves a copy of its last saved version in `trials/deleted/`, under its
-title. To bring it back, use **Import** and choose that file. The trial's own backups are not
-kept.
-
-### Move a trial to the website
-
-You need an AAO account, and the website has to be up.
-
-1. Save the trial in the editor. In the trial manager, press **Edit**, then
-   **Export for Ace Attorney Online**.
-2. Follow the steps shown there. They copy the trial's data into a new, empty trial on the
-   website.
-
-The export page lists custom files that are not online, and jumps between the parts of a
-series that you need to choose again on the website.
-
-### Bring in a trial from the website
-
-You need the trial's data, saved from the website while it is up as a `.txt` file. AAO
-players use a bookmarklet by Ferdielance for this. Then use **Import** in the trial manager
-and choose that file.
-
-## Updating
-
-1. Stop the editor.
-2. Unzip the new version into a new folder. Don't unzip it over the old one.
-3. Copy your old `trials/` folder into the new one. Copy `backups/` too if you want to keep it,
-   and `library/` if you added one.
-4. Start the new version and check your trials before deleting the old folder.
-
-## Project layout
-
-| Folder | Contents |
+| I want to… | Do this |
 | --- | --- |
-| `app/` | AAO's own code, with the small changes listed below |
-| `local/` | The files that make it run offline |
-| `trials/` | **Your trials**, deleted trials and files from imported cases |
-| `backups/` | Copies of your trials |
-| `library/` | AAO's default assets, if you [added them](#asset-library) |
-| `php/` | Portable PHP, only the parts the editor uses. Delete it to download a fresh copy. |
+| Open a case from [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player) | Press **Import** in **Manager** and choose the `.aaocase` file. |
+| Open a trial from the website | Save its data as a `.txt` file while the website is up, for example with Ferdielance's bookmarklet. Then **Import** it. |
+| Play or share my trial in AAO Offline Player | Press **Export for AAO Offline Player**, then import the file in the player. |
+| Put my trial on the website | Press **Export for Ace Attorney Online** and follow the steps. The website has to be up. |
 
-`app/` is based on the `develop` branch of the
-[AAO Game Creation Engine](https://bitbucket.org/AceAttorneyOnline/aao-game-creation-engine),
-commit `8d6357a`. The changes are:
+Importing never changes the trials you already have.
 
-- `db_op.php`: creating, renaming and deleting trials now works on Windows.
-- `manager.php` and `layout/`: links and options that need the website are hidden. Settings,
-  Import and the two exports are added.
-- `includes/TrialMetadataHandlerV5.class.php`: a copy is kept of every deleted trial that
-  is not empty, whatever its size.
-- `includes/TrialSequenceHandlerV5.class.php`: the parts of a series can be put in another
-  order.
-- `config.php`: points to the folders used here, uses `library/` when it is there and sets
-  the page title.
-- `default_data.js.php`: the browser no longer caches the asset menus, so a new library shows
-  up at once.
-- `editor.php`, `player.php`, `about.php`, `img/title_offline.svg` and the matching scripts:
-  this version's title and credit.
-- `Javascript/form_elements.js` and `web_links.js`: custom files must be web links.
-- `Javascript/player_sound.js`: going from one part of a series to another no longer freezes,
-  nor does loading a save made while no music was playing.
-- `Javascript/export.js`, `export_player.js`, `import.js` and `case_files.js`: the import and
-  export pages.
-- `Languages/`: `offline.js` holds the text added here. The language menu shows names such
-  as English instead of `language_en`.
+> [!TIP]
+> If AAO Offline Player lists some files as failed, press its **Retry** button. To update a case
+> that is already in the player, delete it there first.
 
-To build a release zip, start the editor once so that PHP is there, then run this from the
-main folder. The zip goes in `release/` and never includes your trials or
-`library/`.
+Imported cases can contain images and sounds that are only on your PC. Before you put such a
+trial on the website, host those files online. The export page lists them for you.
 
-```
-powershell -ExecutionPolicy Bypass -File local\make-release.ps1 0.1.0
-```
-
-## Troubleshooting
+## Help
 
 | Problem | What to do |
 | --- | --- |
-| PHP cannot start | Install the [Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe), then try again. |
 | The page does not load | Run `Start Editor.bat` again and keep its window open. |
-| A page is blank or shows an error | Look in `php/errors.log`. PHP writes its errors there. |
-| A custom file's address turns red and is not saved | It has to be a link to a file hosted online. See [Custom files](#custom-files). |
-| Characters, backgrounds or music are missing | The trial uses files from the website's library, which you can [add yourself](#asset-library), or from a site that is unreachable. |
-| Trials disappeared after adding an asset pack | The pack replaced `app/config.php`. Put back the one from this repository. Your trials are still in `trials/`. |
+| "PHP cannot start" | Install the [Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe), then try again. |
+| Images or music are missing | They may be [AAO files you don't have](#your-trials), or links that no longer work. |
+| A link turns red and is not saved | It has to be a link to a file hosted online, starting with `http://` or `https://`. |
+| Something else | [Open an issue](https://github.com/pricewowen/aao-editor/issues). If there is a file named `errors.log` in the `php` folder, include it. |
 
 ## Credits
 
 **Ace Attorney Offline Editor** was created by **Owen Price**. It is built on Ace Attorney
 Online and would not exist without it.
 
-Ace Attorney Online was founded in 2006 by **Unas**, its developer and administrator, and
-**Spparrow**, who had the original idea. The editor and player are the work of Unas and
-the AAO contributors. The full team is listed on the editor's **About** page.
+**Ace Attorney Online** was founded in 2006 by **Unas**, its developer and administrator, and
+**Spparrow**, who had the original idea. The editor and player are the work of Unas and the AAO
+contributors. The full team is on the editor's **About** page.
 
-Thanks also to:
+**Thanks to**
 
-- **TimeAxis**, whose community guide to running AAO locally led to this setup.
-- **TheMystery28**, whose [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player)
-  defines the `.aaocase` format used for import and export.
-- **falko17**, whose [Ace Attorney Offline](https://github.com/falko17/aaoffline) (`aaoffline`)
-  names files in a way that lets the import find their original links.
+- **TimeAxis**, whose community guide to running AAO locally led to this project.
+- **TheMystery28**, for [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player)
+  and its case file format.
+- **falko17**, for [Ace Attorney Offline](https://github.com/falko17/aaoffline), whose file names
+  help imports find their original links.
 
-No code from those two tools is included.
+<details>
+<summary><b>Other work included here</b></summary>
 
-Third-party work included here, with license texts in `local/licenses/` where available:
+<br>
 
+- A modified version of the
+  [AAO Game Creation Engine](https://bitbucket.org/AceAttorneyOnline/aao-game-creation-engine).
 - [howler.js](https://howlerjs.com) by James Simpson of GoldFire Studios (MIT).
 - The [PW Extended](https://www.dafont.com/pw-extended.font) font by jeti (personal use only).
 - A sample piano track by Steven Corteus.
-- Small scripts in AAO's code from php.js (MIT) and webtoolkit.info, and code adapted from adiff
-  and xdiff by Dominic Tarr (MIT).
-- An empty [phpBB](https://www.phpbb.com) database (GPL-2.0), which stands in for the website's
-  accounts.
-- This product includes PHP software, freely available from <http://www.php.net/software/>. Its
-  terms and those of its libraries are in `php/license.txt` and `php/readme-redist-bins.txt`.
+- Small scripts from php.js (MIT) and webtoolkit.info, and code adapted from adiff and xdiff by
+  Dominic Tarr (MIT).
+- An empty [phpBB](https://www.phpbb.com) database (GPL-2.0).
+- This product includes PHP software, freely available from <http://www.php.net/software/>.
+
+License texts are in `local/licenses`, where available. Those for PHP are `license.txt` and
+`readme-redist-bins.txt` in the `php` folder.
+
+</details>
 
 ## Legal
 
-This project is not sold and earns no money. Ace Attorney and its characters, artwork and
-music are © Capcom Co., Ltd.
+This project is not sold and earns no money. Ace Attorney and its characters, artwork and music
+are © Capcom Co., Ltd.
 
-AAO's code belongs to its authors and came without a license, so this project grants no
-rights to it. That covers `app/`, and the stand-in login and empty database in `local/`, which
-come from AAO's test setup. Third-party work listed above keeps its own terms.
+AAO's code belongs to its authors and came without a license, so this project grants no rights
+to it. The other work listed above keeps its own terms.
 
-This project is meant to support Ace Attorney Online, not replace it. If anyone who runs
-Ace Attorney Online would like aao-editor changed, shut down or removed, I will gladly do
-so. Please open an issue. The same goes for anyone else whose work is included here.
+This project is meant to support Ace Attorney Online, not replace it. If anyone who runs Ace
+Attorney Online would like it changed, shut down or removed, I will gladly do so. Please
+[open an issue](https://github.com/pricewowen/aao-editor/issues). The same goes for anyone else
+whose work is included here.

@@ -10,11 +10,8 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	public static $DBV5_TRIALS_ID = 'id';
 	public static $DBV5_TRIALS_TITLE = 'titre';
 	public static $DBV5_TRIALS_AUTHOR = 'auteur';
-	public static $DBV5_TRIALS_COLLAB = 'collaborateurs';
 	public static $DBV5_TRIALS_LANG = 'langue';
 	public static $DBV5_TRIALS_FILENAME = 'fichier';
-	public static $DBV5_TRIALS_PUBLIC = 'jouable';
-	public static $DBV5_TRIALS_FEATURED = 'star';
 	public static $DBV5_TRIALS_GROUP = 'groupe';
 	public static $DBV5_TRIALS_POSITION = 'position';
 	
@@ -111,54 +108,6 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	{
 		$creation_time = explode('_', $this->getFileName());
 		return intval($creation_time[0]);
-	}
-	
-	public function getReleaseDate()
-	{
-		return $this->getTrialFile()->getLastModificationDate();
-	}
-	
-	public function isPublic()
-	{
-		return ($this->getField(self::$DBV5_TRIALS_PUBLIC) == 1);
-	}
-	
-	public function isFeatured()
-	{
-		return ($this->getField(self::$DBV5_TRIALS_FEATURED) == 1);
-	}
-	
-	private function buildCollabList($delimiter)
-	{
-		$split_collabs_field = explode(',', self::decodeV5String($this->getField(self::$DBV5_TRIALS_COLLAB)));
-		$collabs = array();
-		
-		foreach($split_collabs_field as $collab_string)
-		{
-			$collab_data = explode($delimiter, $collab_string);
-			if(count($collab_data) == 2)
-			{
-				$collab_name = $collab_data[0];
-				$collab_id = intval($collab_data[1]);
-				
-				if($collab_id > 0)
-				{
-					$collabs[] = UserDataHandler::getHandlerFor($collab_id, array(UserDataHandler::$DB_USERS_ID => $collab_id, UserDataHandler::$DB_USERS_NAME => $collab_name));
-				}
-			}
-		}
-		
-		return $collabs;
-	}
-	
-	public function getCollaborators()
-	{
-		return $this->buildCollabList('[');
-	}
-	
-	public function getPlaytesters()
-	{
-		return $this->buildCollabList('[!');
 	}
 	
 	public static function getV5SequenceId($author_id, $lang, $title)
@@ -281,22 +230,28 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 		return $this->getNewBackup('backups_manuels', 'backup_man');
 	}
 	
-	// Override parent method to improve performance
-	public function isUserCollaborator($user)
-	{
-		return (strpos($this->getField(self::$DBV5_TRIALS_COLLAB), $this->getEncapsulatedCollabId('collab', $user)) !== false);
-	}
-	
-	// Override parent method to improve performance
-	public function isUserPlaytester($user)
-	{
-		return (strpos($this->getField(self::$DBV5_TRIALS_COLLAB), $this->getEncapsulatedCollabId('playtester', $user)) !== false);
-	}
-	
-	
 	/*
 	 * Methods to read data from the database when needed
 	 */
+	public static function fetchAllByAuthor($author)
+	{
+		global $db;
+		
+		$query = 'SELECT * FROM ' . self::$DBV5_TRIALS_TABLE . '
+			LEFT JOIN ' . USERS_TABLE . '
+			ON ' . self::$DBV5_TRIALS_TABLE . '.' . self::$DBV5_TRIALS_AUTHOR .' = ' . USERS_TABLE . '.' . UserDataHandler::$DB_USERS_ID . '
+			WHERE ' . self::$DBV5_TRIALS_AUTHOR . '=' . intval($author->getId()) . '
+			ORDER BY ' . self::$DBV5_TRIALS_ID . ' DESC';
+		
+		$rows = $db->sql_query($query);
+		$trials = array();
+		while($row = $db->sql_fetchrow($rows))
+		{
+			$trials[] = new TrialMetadataHandlerV5($row[self::$DBV5_TRIALS_ID], $row);
+		}
+		return $trials;
+	}
+	
 	private function refreshData()
 	{
 		global $db;
@@ -344,27 +299,6 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 			}
 			$query_fields .= self::$DBV5_TRIALS_LANG . '= \'' . $db->sql_escape($updates['lang']) . '\',';
 		}
-		if(isset($updates['public']))
-		{
-			$query_fields .= self::$DBV5_TRIALS_PUBLIC . '= \'' . ($updates['public'] ? 1 : 0) . '\',';
-		}
-		if(isset($updates['featured']))
-		{
-			$query_fields .= self::$DBV5_TRIALS_FEATURED . '= \'' . ($updates['featured'] ? 1 : 0) . '\',';
-		}
-		if(isset($updates['author']))
-		{
-			if($this->getField(self::$DBV5_TRIALS_GROUP) != '')
-			{
-				throw new Exception('error_tech_v5_trial_author_edit_in_sequence');
-			}
-			$query_fields .= self::$DBV5_TRIALS_AUTHOR . '= \'' . $updates['author']->getId() . '\',';
-		}
-		$collab_update = $this->getNewCollabFieldValue($updates);
-		if($collab_update !== null)
-		{
-			$query_fields .= self::$DBV5_TRIALS_COLLAB . '= \'' . $db->sql_escape(self::encodeV5String($collab_update)) . '\',';
-		}
 		
 		if($query_fields != '')
 		{
@@ -378,70 +312,6 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 		}
 	}
 	
-	// Return null if no change required
-	private function getNewCollabFieldValue($updates)
-	{
-		$current_value = $this->getField(self::$DBV5_TRIALS_COLLAB);
-		
-		$new_value = $current_value;
-		
-		foreach(array('collab', 'playtester') as $collab_type)
-		{
-			if(isset($updates[$collab_type]))
-			{
-				if(isset($updates[$collab_type]['remove']))
-				{
-					foreach($updates[$collab_type]['remove'] as $collab)
-					{
-						$new_value = preg_replace('#(?<=^|,)[^,\\[\\]]+' . preg_quote(self::getEncapsulatedCollabId($collab_type, $collab), '#') . '(,|$)#', '', $new_value);
-					}
-				}
-				
-				if(isset($updates[$collab_type]['add']))
-				{
-					foreach($updates[$collab_type]['add'] as $collab)
-					{
-						$new_value = self::getCollabString($collab_type, $collab) . ',' . $new_value;
-					}
-				}
-			}
-		}
-		
-		if($new_value == $current_value)
-		{
-			return null;
-		}
-		else
-		{
-			return trim($new_value, ',');
-		}
-	}
-	
-	private static function getEncapsulatedCollabId($collab_type, $collab)
-	{
-		switch($collab_type)
-		{
-			case 'collab':
-				return '[' . $collab->getId() . ']';
-				break;
-			case 'playtester':
-				return '[!' . $collab->getId() . '!]';
-				break;
-		}
-	}
-	
-	public static function cleanCollabName($name)
-	{
-		return str_replace(array('[', ']', ','), array('', '', ''), $name);
-	}
-	
-	private static function getCollabString($collab_type, $collab)
-	{
-		$clean_collab_name = self::cleanCollabName($collab->getName());
-		
-		return $clean_collab_name . self::getEncapsulatedCollabId($collab_type, $collab);
-	}
-	
 	/*
 	 * Create a new trial in V5 DB and file system
 	 */
@@ -451,6 +321,7 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 		
 		$filename = time() . '_' . md5(md5($author->getId() . $title) . time());
 		
+		// Every column needs a value, including those only used by the website (released, collaborators, star).
 		$query = 'INSERT INTO ' . self::$DBV5_TRIALS_TABLE . '
 			VALUES(
 				NULL,

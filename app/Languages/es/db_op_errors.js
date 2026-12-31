@@ -4,7 +4,6 @@
 
 "error_perms_trial_read" : "Privilegios de usuario insuficientes para la lectura",
 "error_perms_trial_manage_backups" : "Privilegios de usuario insuficientes para administrar copias de seguridad",
-"error_perms_trial_edit_secured_metadata" : "Privilegios de usuario insuficientes para editar metadatos seguros",
 "error_perms_trial_edit_metadata" : "Privilegios de usuario insuficientes para editar metadatos",
 "error_perms_trial_create_someone_else" : "Privilegios de usuario insuficientes para crear un caso por otro usuario",
 
@@ -24,7 +23,6 @@
 
 
 "error_tech_v5_trial_language_edit_in_sequence" : "El idioma de un caso dentro de una secuencia no puede ser modificado",
-"error_tech_v5_trial_author_edit_in_sequence" : "El autor de un caso dentro de una secuencia no puede ser modificado",
 
 "error_tech_v5_sequence_id_already_used" : "Ya existe una secuencia con éste nombre",
 "error_tech_v5_sequence_empty" : "Una secuencia debe contener al menos un caso",

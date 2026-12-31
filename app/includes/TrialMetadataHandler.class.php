@@ -45,6 +45,12 @@ abstract class TrialMetadataHandler extends SequenceElement
 		return (self::$result_cache[$trial_handler->getId()] = $trial_handler);
 	}
 	
+	// Get all trials of an author, newest first
+	public static function getAllByAuthor($author)
+	{
+		return TrialMetadataHandlerV5::fetchAllByAuthor($author);
+	}
+	
 	// Create a new trial
 	public static function create($author, $title, $language)
 	{
@@ -71,28 +77,6 @@ abstract class TrialMetadataHandler extends SequenceElement
 	/*
 	 * Get relationship between this trial and a user
 	 */
-	public function isUserCollaborator($user)
-	{
-		foreach($this->getCollaborators() as $collab)
-		{
-			if($collab->getId() == $user->getId())
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-	public function isUserPlaytester($user)
-	{
-		foreach($this->getPlaytesters() as $collab)
-		{
-			if($collab->getId() == $user->getId())
-			{
-				return true;
-			}
-		}
-		return false;
-	}
 	private static function isUserAdminOver($user, $language)
 	{
 		$user_id = $user->getId();
@@ -114,13 +98,9 @@ abstract class TrialMetadataHandler extends SequenceElement
 	public final function canUserRead($user)
 	{
 		return
-			$this->isPublic() OR (
-				$user->isActive() AND (
-					$this->isUserPlaytester($user) OR
-					$this->isUserCollaborator($user) OR
-					$this->isUserOwner($user) OR
-					$this->isUserAdmin($user)
-				)
+			$user->isActive() AND (
+				$this->isUserOwner($user) OR
+				$this->isUserAdmin($user)
 			);
 	}
 	
@@ -128,7 +108,6 @@ abstract class TrialMetadataHandler extends SequenceElement
 	{
 		return
 			$user->isActive() AND (
-				$this->isUserCollaborator($user) OR
 				$this->isUserOwner($user) OR
 				$this->isUserAdmin($user)
 			);
@@ -156,11 +135,6 @@ abstract class TrialMetadataHandler extends SequenceElement
 	public abstract function getLanguage();
 	public abstract function getAuthor();
 	public abstract function getCreationDate();
-	public abstract function getReleaseDate();
-	public abstract function isPublic();
-	public abstract function isFeatured();
-	public abstract function getCollaborators();
-	public abstract function getPlaytesters();
 	
 	protected abstract function getSequenceId();
 	
@@ -197,14 +171,6 @@ abstract class TrialMetadataHandler extends SequenceElement
 				if(!$this->canUserWriteContents(UserDataHandler::getCurrentUser()))
 				{
 					throw new Exception('error_perms_trial_manage_backups');
-				}
-				break;
-			
-			case 'setAuthor':
-			case 'setFeatured':
-				if(!$this->isUserAdmin(UserDataHandler::getCurrentUser()))
-				{
-					throw new Exception('error_perms_trial_edit_secured_metadata');
 				}
 				break;
 			
@@ -297,82 +263,6 @@ abstract class TrialMetadataHandler extends SequenceElement
 			throw new Exception('error_user_language_unavailable');
 		}
 		$this->updates['lang'] = $lang;
-	}
-	
-	public final function setAuthor($user)
-	{
-		if($user->getId() == $this->getAuthor()->getId())
-		{
-			return;
-		}
-		
-		$this->updates['author'] = $user;
-	}
-	
-	public final function setPublic($public)
-	{
-		if($public == $this->isPublic())
-		{
-			return;
-		}
-		
-		$this->updates['public'] = $public;
-	}
-	
-	public final function setFeatured($featured)
-	{
-		if($featured == $this->isFeatured())
-		{
-			return;
-		}
-		
-		$this->updates['featured'] = $featured;
-	}
-	
-	private function ensureUpdateArrayIsSet($lvl1, $lvl2)
-	{
-		if(!isset($this->updates[$lvl1]))
-		{
-			$this->updates[$lvl1] = array();
-		}
-		if(!isset($this->updates[$lvl1][$lvl2]))
-		{
-			$this->updates[$lvl1][$lvl2] = array();
-		}
-	}
-	
-	public final function addCollaborator($user)
-	{
-		if($this->isUserCollaborator($user))
-		{
-			return;
-		}
-		
-		$this->ensureUpdateArrayIsSet('collab', 'add');
-		$this->updates['collab']['add'][] = $user;
-	}
-	
-	public final function removeCollaborator($user)
-	{
-		$this->ensureUpdateArrayIsSet('collab', 'remove');
-		$this->updates['collab']['remove'][] = $user;
-	}
-	
-	public final function addPlaytester($user)
-	{
-		if($this->isUserPlaytester($user))
-		{
-			return;
-		}
-		
-		$this->ensureUpdateArrayIsSet('playtester', 'add');
-		$this->updates['playtester']['add'][] = $user;
-	}
-	
-	public final function removePlaytester($user)
-	{
-		$this->ensureUpdateArrayIsSet('playtester', 'remove');
-		$this->updates['playtester']['remove'][] = $user;
 	}
 	
 	protected final function save()

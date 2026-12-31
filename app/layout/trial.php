@@ -32,62 +32,17 @@ function echoDbOpDeleteSequenceUrl($sequence)
 	echoDbOpUrl();?>&amp;mode=delete_sequence&amp;sequence_id=<?php eu($sequence->getId());
 }
 
-// Featured trial icon
-function echoFeaturedIcon($trial)
-{
-	if($trial->isUserAdmin(UserDataHandler::getCurrentUser()))
-	{
-		if($trial->isFeatured())
-		{
-			$icon = '★';
-			$target_value = 0;
-		}
-		else
-		{
-			$icon = '☆';
-			$target_value = 1;
-		}
-		
-?>	<a class="featured-icon" href="<?php echoDbOpEditTrialUrl($trial); ?>&amp;operations[setFeatured]=<?php eu($target_value); ?>"><?php e($icon); ?></a>
-<?php
-	}
-	elseif($trial->isFeatured())
-	{
-?>	<span class="featured-icon">★</span>
-<?php
-	}
-}
- 
 // Trial card
 function layout_trialCard($trial)
 {
 ?>
 	<div class="trial-card">
-<?php
-	echoFeaturedIcon($trial)
-?>
 		<h4><?php e($trial->getTitle());?></h4>
 		<dl class="trial-data">
 			<dt><?php el('trial_author');?></dt>
 			<dd>
 				<?php echoUserLink($trial->getAuthor());?>
 			</dd>
-<?php
-	$collabs = $trial->getCollaborators();
-	if(count($collabs) > 0)
-	{
-?>			<dt><?php el('trial_collabs');?></dt>
-			<dd class="link-list">
-<?php
-		foreach($collabs as $collab)
-		{
-			echoUserLink($collab);
-		}
-?>
-			</dd>
-<?php
-	}
-?>
 		</dl>
 		<div class="trialCard_buttons">
 <?php
@@ -133,15 +88,6 @@ function layout_trialMoreInfo($trial)
 		<dd><?php e($trial->getLanguage());?></dd>
 		<dt><?php el('trial_creation_date');?></dt>
 		<dd><?php e(date(l('date_format'), $trial->getCreationDate()));?></dd>
-<?php
-	if($trial->isPublic())
-	{
-?>
-		<dt><?php el('trial_release_date');?></dt>
-		<dd><?php e(date(l('date_format'), $trial->getReleaseDate()));?></dd>
-<?php
-	}
-?>
 	</dl>
 <?php
 }

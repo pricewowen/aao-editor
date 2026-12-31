@@ -450,12 +450,6 @@ header.tall aside a.button
 }
 
 
-#content > section > aside.ad
-{
-	padding-top: 50px;
-	text-align: center;
-}
-
 /* Tabbed sections */
 nav.section-tabs:empty
 {

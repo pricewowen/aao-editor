@@ -185,6 +185,26 @@ function layoutStructuredDataLevel($level)
 	}
 }
 
+// List to choose one of the author's trials that is not in a series yet
+function layout_trialSelect($name, $author, $language=null)
+{
+?>
+				<select name="<?php e($name); ?>" required="required">
+					<option value=""></option>
+<?php
+	foreach(TrialMetadataHandler::getAllByAuthor($author) as $trial)
+	{
+		if($trial->getParentSequence() === null AND ($language === null OR $trial->getLanguage() === $language))
+		{
+?>					<option value="<?php e($trial->getId()); ?>"><?php e($trial->getTitle()); ?></option>
+<?php
+		}
+	}
+?>
+				</select>
+<?php
+}
+
 if(UserDataHandler::getCurrentUser()->isActive())
 {
 ?>
@@ -203,9 +223,7 @@ if(UserDataHandler::getCurrentUser()->isActive())
 	<section>
 		<h2><?php el('own_trials'); ?></h2>
 <?php
-$user_author_trials = TrialSearchQuery::searchFor()
-	->authorId()->is(UserDataHandler::getCurrentUser()->getId())
-	->getAll();
+$user_author_trials = TrialMetadataHandler::getAllByAuthor(UserDataHandler::getCurrentUser());
 
 layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 ?>
@@ -239,20 +257,6 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 				</select>
 			</label>
 
-			<?php
-			$rules_cfg = getCfg('case_rules');
-			// Don't enable this checkbox until the case_rules config is added.
-			if (isset($rules_cfg) && isset($rules_cfg[language_backend('#CURRENT_LANG#')]))
-			{
-				$rules_link = getCfg('forum_path') . 'viewtopic.php?t=' . getCfg('case_rules')[language_backend('#CURRENT_LANG#')];
-			?>
-			<label>
-				<input type="checkbox" required name="accepted_rules">
-				<?php echo lr('case_rules', array('url' => $rules_link));?>
-			</label>
-			<?php
-			}
-			?>
 			
 			<div class="centered">
 				<input type="submit" class="big button" value="<?php el('trial_create'); ?>" />
@@ -276,11 +280,7 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 			
 			<label>
 				<?php el('sequence_items');?>
-				<input class="trial-input"
-					data-criteria="<?php e(json_encode(array(
-						'authorId-is' => UserDataHandler::getCurrentUser()->getId()
-					)));?>"
-					type="number" name="sequence_trials[]" />
+				<?php layout_trialSelect('sequence_trials[]', UserDataHandler::getCurrentUser()); ?>
 			</label>
 			
 			<div class="centered">
@@ -365,12 +365,7 @@ if(isset($_GET['edit_sequence_id']))
 		<input type="hidden" name="sequence_id" value="<?php e($sequence->getId()); ?>" />
 		
 		<?php el('sequence_append_trial');?>
-		<input class="trial-input"
-			data-criteria="<?php e(json_encode(array(
-				'authorId-is' => $sequence->getAuthor()->getId(),
-				'language-is' => $sequence->getLanguage()
-			)));?>"
-			type="number" name="operations[appendTrial]" />
+		<?php layout_trialSelect('operations[appendTrial]', $sequence->getAuthor(), $sequence->getLanguage()); ?>
 		<input type="submit" value="→" />
 	</form>
 	
@@ -448,14 +443,6 @@ if(isset($_GET['edit_trial_id']))
 			</select>
 		</label>
 			
-		<label>
-			<?php el('trial_released');?>
-			<select name="operations[setPublic]">
-				<option value="0"><?php el('no');?></option>
-				<option value="1" <?php if($trial->isPublic()){ ?>selected="selected"<?php }?>><?php el('yes');?></option>
-			</select>
-		</label>
-		
 		<input type="submit" class="big" value="<?php el('save');?>" />
 	</form>
 	</div>

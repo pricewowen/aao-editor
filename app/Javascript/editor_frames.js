@@ -7,7 +7,7 @@ Ace Attorney Online - Handling frames section
 //MODULE DESCRIPTOR
 Modules.load(new Object({
 	name : 'editor_frames',
-	dependencies : ['trial', 'trial_data', 'editor_frames_ce', 'editor_frames_scene', 'editor_frame_rows', 'editor_row_section' + (_GET['rs_engine'] ? '_' + _GET['rs_engine'] : ''), 'editor_rowmaps_frames'], // TODO : rowmaps_frames shouldn't be a direct dependency !
+	dependencies : ['trial', 'trial_data', 'editor_frames_ce', 'editor_frames_scene', 'editor_frame_rows', 'editor_row_section', 'editor_rowmaps_frames'], // TODO : rowmaps_frames shouldn't be a direct dependency !
 	init : function() 
 	{
 		frames_section_descriptor = new Object({

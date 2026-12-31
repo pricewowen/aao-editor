@@ -1,8 +1,6 @@
 {
 "trial_title" : "Titel",
 "trial_author" : "Autor",
-"trial_collabs" : "Mitwirkende",
-"trial_playtesters" : "Tester",
 "trial_metadata" : "Metadaten",
 
 "play" : "Spielen!",
@@ -12,10 +10,6 @@
 "trial_sequence" : "Teil von",
 "trial_language" : "Sprache",
 "trial_creation_date" : "Kreiert am",
-"trial_released" : "Öffentlich",
-"trial_release_date" : "Released am",
-"trial_add_collab" : "Mitwirkenden hinzufügen",
-"trial_add_playtester" : "Tester hinzufügen",
 "trial_delete": "Fall löschen",
 "trial_create": "Neuen Fall erstellen",
 

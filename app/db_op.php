@@ -77,31 +77,8 @@ if(isset($_GET['mode']))
 					{
 						case 'setTitle':
 						case 'setLanguage':
-						case 'setPublic':
-						case 'setFeatured':
 						
 							$trial->$op($val);
-						
-							break;
-						
-						case 'setAuthor':
-							
-							$trial->$op(UserDataHandler::getHandlerFor($val));
-							
-							break;
-							
-						case 'addCollaborator':
-						case 'removeCollaborator':
-						case 'addPlaytester':
-						case 'removePlaytester':
-							
-							foreach($val as $user_id)
-							{
-								if(is_numeric($user_id))
-								{
-									$trial->$op(UserDataHandler::getHandlerFor($user_id));
-								}
-							}
 						
 							break;
 					}

@@ -4,7 +4,6 @@
 
 "error_perms_trial_read" : "Unzureichende Benutzerrechte, um den Fall abzuspielen",
 "error_perms_trial_manage_backups" : "Unzureichende Benutzerrechte, um Backups zu verwalten",
-"error_perms_trial_edit_secured_metadata" : "Unzureichende Benutzerrechte, um auf gesicherte Fall-Metadaten zuzugreifen",
 "error_perms_trial_edit_metadata" : "Unzureichende Benutzerrechte, um Fall-Metadaten zu bearbeiten",
 "error_perms_trial_create_someone_else" : "Unzureichende Benutzerrechte, um Fall für einen anderen User anzulegen",
 
@@ -24,7 +23,6 @@
 
 
 "error_tech_v5_trial_language_edit_in_sequence" : "Die Sprache eines Falles in einer Sequenz kann nicht verändert werden",
-"error_tech_v5_trial_author_edit_in_sequence" : "Der Autor eines Falles in einer Sequenz kann nicht verändert werden",
 
 "error_tech_v5_sequence_id_already_used" : "Eine Sequenz mit diesem Namen existiert bereits",
 "error_tech_v5_sequence_empty" : "Eine Sequenz muss mindestens einen Fall enthalten",

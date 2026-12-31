@@ -26,7 +26,6 @@ function getCfg($str, $language='PHP')
 		'trialdata_dir' => "../trials/",
 		'trialdata_backups_dir' => "../trials/backups/",
 		'trialdata_deleted_dir' => "../trials/deleted/",
-		'cache_dir' => "../trials/cache/",
 		'js_dir' => "Javascript/",
 		'css_dir' => "CSS/",
 		'lang_dir' => "Languages/",
@@ -41,22 +40,10 @@ function getCfg($str, $language='PHP')
 			'de' => array()
 		),
 		
-		// News forums categories
-		'news_cat' => array(
-			'fr' => 0,
-			'en' => 0, // off: the news block crashes without a real phpBB
-			'es' => 0,
-			'de' => 0
-		),
-
-		// Forum topic of the website's case rules: none offline, which hides the checkbox
-		'case_rules' => null,
-
-		// Backup and archive management
+		// Backup management
 		'backups_auto_max_num' => 5,
 		'backups_auto_min_delay' => 300,
 		'backups_man_max_num' => 5,
-		'archives_min_size' => 16384,
 
 		//Link to forum install
 		'forum_path' => "../local/phpbb/",

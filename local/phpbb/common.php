@@ -1,8 +1,6 @@
 <?php
 
 define('USERS_TABLE', 'phpbb_users');
-define('TOPICS_TABLE', 'phpbb_topics');
-define('POSTS_TABLE', 'phpbb_posts');
 
 define('ANONYMOUS', 1);
 define('USER_NORMAL', 2);
@@ -91,59 +89,8 @@ class db
 	{
 		return SQLite3::escapeString($txt);
 	}
-	
-	public function get_any_char()
-	{
-		return chr(0) . '%';
-	}
-
-	public function sql_like_expression($expression)
-	{
-		// Unlike LIKE, GLOB is unfortunately case sensitive.
-		// We only catch * and ? here, not the character map possible on file globbing.
-		$expression = str_replace(array(chr(0) . '_', chr(0) . '%'), array(chr(0) . '?', chr(0) . '*'), $expression);
-
-		$expression = str_replace(array('?', '*'), array("\?", "\*"), $expression);
-		$expression = str_replace(array(chr(0) . "\?", chr(0) . "\*"), array('?', '*'), $expression);
-
-		return 'GLOB \'' . $this->sql_escape($expression) . '\'';
-	}
 }
 
 $db = new db(__DIR__ . '/../../trials/trials.sqlite');
-
-function append_sid($url, $params = false)
-{
-	global $user;
-
-	return $url . ($params !== false ? $params : '') . '&amp;sid=' . $user->data['session_id'];
-}
-
-function censor_text($text)
-{
-	return $text;
-}
-
-function smiley_text($text)
-{
-	return $text;
-}
-
-function bbcode_nl2br($text)
-{
-	return nl2br($text);
-}
-
-class bbcode
-{
-	function __construct($bitfield)
-	{
-	}
-	
-	function bbcode_second_pass($text, $uid, $bitfield)
-	{
-		return $text;
-	}
-}
 
 ?>

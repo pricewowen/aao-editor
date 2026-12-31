@@ -15,12 +15,6 @@ if(isset($_POST['trial_id']) AND isset($_POST['trial_contents']))
 	{
 		// User is authentified and can write on this trial
 		
-		// In manual input, all major browsers have gone the crappy IE way, which is adding CR characters AFTER all JS processing, so they aren't taken into account in the length... Get rid of them.
-		if(isset($_POST['manual_input']) && isset($_POST['trial_contents']))
-		{
-			$_POST['trial_contents'] = str_replace(array("\r\n", "\r"), array("\n", "\n"), $_POST['trial_contents']);
-		}
-		
 		// Check integrity of the trial contents
 		$expected_length = isset($_POST['trial_contents_length']) ? intval($_POST['trial_contents_length']) : -1;
 		$received_length = isset($_POST['trial_contents']) ? mb_strlen($_POST['trial_contents'], 'UTF-8') : -1;
@@ -65,29 +59,8 @@ if(isset($_POST['trial_id']) AND isset($_POST['trial_contents']))
 }
 else
 {
-	includeScript('layout/common.php');
-	
-	layout_header();
-?>
-<section>
-	<h1>Rescue trial saver</h1>
-	<p>
-		The normal way of saving a trial is through the editor. Using this page directly is dangerous. Be warned !
-	</p>
-	<form action="" method="post" onsubmit="
-		this.trial_contents.value = this.trial_contents.value.replace(/(\\r\\n|\\r)/g, '\n'); // Remove ugly CR characters added by browsers if we're lucky enough for them to be added before processing...
-		// We want UTF-8 length for consistency with PHP. c.f. https://stackoverflow.com/a/49599723
-		this.trial_contents_length.value = [...this.trial_contents.value].length; // And compute proper length
-	">
-		<label>Id of the trial to save : <input name="trial_id" type="number" min="0" /></label><br />
-		<label>Contents of the trial file : <textarea name="trial_contents" rows="15" cols="80"></textarea></label><br />
-		<input name="trial_contents_length" type="hidden" />
-		<input name="manual_input" type="hidden" value="1" />
-		<input type="submit" />
-	</form>
-</section>
-<?php
-	layout_footer();
+	header('HTTP/1.1 400 Bad Request');
+	echo 'No trial data received.';
 }
 
 ?>

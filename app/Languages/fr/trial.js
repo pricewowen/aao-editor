@@ -1,8 +1,6 @@
 {
 "trial_title" : "Titre",
 "trial_author" : "Auteur",
-"trial_collabs" : "Collaborateurs",
-"trial_playtesters" : "Testeurs",
 "trial_metadata" : "Metadonnées",
 
 "play" : "Jouer !",
@@ -12,10 +10,6 @@
 "trial_sequence" : "Dans",
 "trial_language" : "Langue",
 "trial_creation_date" : "Créé le",
-"trial_released" : "Publié",
-"trial_release_date" : "Publié le",
-"trial_add_collab" : "Ajouter un collaborateur",
-"trial_add_playtester" : "Ajouter un testeur",
 "trial_delete": "Supprimer le procès",
 "trial_create": "Créer un nouveau procès",
 

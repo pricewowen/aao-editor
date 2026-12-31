@@ -75,18 +75,11 @@ class TrialFileHandler
 		$this->query = null;
 	}
 	
-	public function delete($archive = false, $archive_prefix = '')
+	public function delete()
 	{
 		if(!$this->can_delete)
 		{
 			throw new Exception('error_perms_file_delete');
-		}
-		
-		// If worthy of saving, keep in archives
-		if($archive AND filesize($this->file_path) > 10240)
-		{
-			$filename = basename($this->file_path);
-			copy($this->file_path, getCfg('trialdata_deleted_dir') . $archive_prefix . $filename);
 		}
 		
 		unlink($this->file_path);

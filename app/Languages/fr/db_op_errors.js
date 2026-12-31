@@ -4,7 +4,6 @@
 
 "error_perms_trial_read" : "Permissions insuffisantes pour lire le procès",
 "error_perms_trial_manage_backups" : "Permissions insuffisantes pour gérer les backups du procès",
-"error_perms_trial_edit_secured_metadata" : "Permissions insuffisantes pour éditer les métadonnées sécurisées du procès",
 "error_perms_trial_edit_metadata" : "Permissions insuffisantes pour éditer les métadonnées du procès",
 "error_perms_trial_create_someone_else" : "Permissions insuffisantes pour créer un procès pour un autre utilisateur",
 
@@ -24,7 +23,6 @@
 
 
 "error_tech_v5_trial_language_edit_in_sequence" : "La langue d'un procès faisant partie d'une série ne peut être modifiée",
-"error_tech_v5_trial_author_edit_in_sequence" : "L'auteur d'un procès faisant partie d'une série ne peut être modifié.",
 
 "error_tech_v5_sequence_id_already_used" : "Une série avec ce nom existe déjà",
 "error_tech_v5_sequence_empty" : "Une série doit contenir au moins un procès",

@@ -1,8 +1,6 @@
 {
 "trial_title" : "Title",
 "trial_author" : "Author",
-"trial_collabs" : "Collaborators",
-"trial_playtesters" : "Playtesters",
 "trial_metadata" : "Metadata",
 
 "play" : "Play!",
@@ -12,10 +10,6 @@
 "trial_sequence" : "Part of",
 "trial_language" : "Language",
 "trial_creation_date" : "Work started on",
-"trial_released" : "Publicly released",
-"trial_release_date" : "Released on",
-"trial_add_collab" : "Add collaborator",
-"trial_add_playtester" : "Add playtester",
 "trial_delete": "Delete trial",
 "trial_create": "Create a new trial",
 

@@ -4,7 +4,6 @@
 
 "error_perms_trial_read" : "Insufficient user privileges to read trial",
 "error_perms_trial_manage_backups" : "Insufficient user privileges to manage trial backups",
-"error_perms_trial_edit_secured_metadata" : "Insufficient user privileges to edit secured trial metadata",
 "error_perms_trial_edit_metadata" : "Insufficient user privileges to edit trial metadata",
 "error_perms_trial_create_someone_else" : "Insufficient user privileges to create trials for someone else",
 
@@ -24,7 +23,6 @@
 
 
 "error_tech_v5_trial_language_edit_in_sequence" : "Language of a trial in a sequence cannot be changed",
-"error_tech_v5_trial_author_edit_in_sequence" : "Author of a trial in a sequence cannot be changed",
 
 "error_tech_v5_sequence_id_already_used" : "A sequence with this name already exists",
 "error_tech_v5_sequence_empty" : "A sequence must contain at least one trial",

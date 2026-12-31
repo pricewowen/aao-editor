@@ -57,24 +57,6 @@ echo "var default_profiles = " . profiles('ALL', 'JS') . "; \n";
 //Functions to read directories
 class DirScanner {
 	
-	private static function encodeURI($url)
-	{
-		// http://php.net/manual/en/function.rawurlencode.php
-		// https://developer.mozilla.org/en/JavaScript/Reference/Global_Objects/encodeURI
-		$unescaped = array(
-			'%2D'=>'-','%5F'=>'_','%2E'=>'.','%21'=>'!', '%7E'=>'~',
-			'%2A'=>'*', '%27'=>"'", '%28'=>'(', '%29'=>')'
-		);
-		$reserved = array(
-			'%3B'=>';','%2C'=>',','%2F'=>'/','%3F'=>'?','%3A'=>':',
-			'%40'=>'@','%26'=>'&','%3D'=>'=','%2B'=>'+','%24'=>'$'
-		);
-		$score = array(
-			'%23'=>'#'
-		);
-		return strtr(rawurlencode($url), array_merge($reserved,$unescaped,$score));
-	}
-	
 	private static function appendEntry(&$files, $directory, $entry, $is_dir, $file_extension, $recursive)
 	{
 		if($is_dir)
@@ -132,103 +114,23 @@ class DirScanner {
 		return $files;
 	}
 	
-	private static function fetch_remote_index($uri)
-	{
-		// Remote indexes are cached for 1 hour.
-		$cache_validity = 3600;
-		
-		$cache_dir = getCfg('cache_dir');
-		if (!file_exists($cache_dir))
-		{
-			mkdir($cache_dir, 0777, true);
-		}
-		$cache_file = $cache_dir . 'remote_dir_' . md5($uri);
-		$text_data = null;
-		
-		if(file_exists($cache_file))
-		{
-			if(time() - filemtime($cache_file) >= $cache_validity)
-			{
-				// Expired cache : just remove the cache file.
-				unlink($cache_file);
-			}
-			else
-			{
-				// Valid cache date : read the file.
-				$file_content = file_get_contents($cache_file);
-				
-				// Check that the cache is for the correct uri indeed (handle md5 collision).
-				// Cached URI is stored as the first line of the file.
-				$npos = strpos($file_content, "\n");
-				$cached_uri = substr($file_content, 0, $npos);
-				if($cached_uri == $uri)
-				{
-					// Valid cache : use it !
-					$text_data = substr($file_content, $npos + 1);
-				}
-			}
-		}
-		
-		if($text_data === null)
-		{
-			// If no matching cache found, fetch the data.
-			$text_data = @file_get_contents($uri);
-			
-			// Store it into the cache directory.
-			file_put_contents($cache_file, $uri . "\n" . $text_data);
-		}
-		
-		return $text_data;
-	}
-	
 	public static function scan($directory, $file_extension = '', $recursive = false)
 	{
-		if(strpos($directory, 'http://') === 0)
+		if(!is_dir($directory))
 		{
-			// Scanning remote directory over HTTP.
-			$dh = self::fetch_remote_index(self::encodeURI($directory));
-			
-			if($dh !== null AND strpos($dh, '<title>Index of') !== null)
-			{
-				// File received is an index page for the directory : proceed to parse.
-				$files = array();
-				
-				preg_match_all('#<a href="([^?/"][^/"]*)(/?)">#', $dh, $matches, PREG_SET_ORDER);
-				
-				foreach($matches as $match)
-				{
-					self::appendEntry($files, $directory, urldecode($match[1]), $match[2] == '/', $file_extension, $recursive);
-				}
-				
-				return self::sortAndReturn($files);
-			}
-			else
-			{
-				return false;
-			}
+			return false;
 		}
-		else
+		
+		$files = array();
+		
+		$dh  = opendir($directory);
+		while (false !== ($entry = readdir($dh)))
 		{
-			// Scanning local directory.
-			if(is_dir($directory))
-			{
-				$files = array();
-				
-				$dh  = opendir($directory);
-				while (false !== ($entry = readdir($dh)))
-				{
-					self::appendEntry($files, $directory, $entry, is_dir($directory . $entry), $file_extension, $recursive);
-				}
-				closedir($dh);
-				
-				return self::sortAndReturn($files);
-			}
-			else
-			{
-				return false;
-			}
-			
+			self::appendEntry($files, $directory, $entry, is_dir($directory . $entry), $file_extension, $recursive);
 		}
+		closedir($dh);
+		
+		return self::sortAndReturn($files);
 	}
 }
 
