@@ -56,6 +56,10 @@ Offline editor by **Owen Price** (**Aoiakaishioni**)
 3. **Set your name** in **Settings**. It is shown as the author of your trials.
 4. **Create a trial** in **Manager**. Then press **Edit** and **Open in editor**.
 
+> [!NOTE]
+> The editor comes with only a small sample of AAO's images, music and sounds. To use AAO's full
+> asset library, you need to [add it yourself](#your-trials).
+
 > [!IMPORTANT]
 > Keep the Command Prompt window open while you work. When you are done, save your trial and
 > close that window.
@@ -77,17 +81,18 @@ Your trials are in the `trials` folder. **Keep it safe.** Each time the editor s
 them to the `backups` folder if anything has changed.
 
 - **Your own images and sounds** must be links to files hosted online.
-- **AAO's default images and sounds** are not all included, only a small sample. You can add the
-  rest below.
+- **AAO's default images and sounds** are not all included. Add the full library below.
 
 <details>
 <summary><b>Add AAO's full set of images and sounds</b></summary>
 
 <br>
 
-If you have a copy of AAO's default files, make a folder named `library` next to `trials`. Put
-the `images`, `music` and `sounds` folders inside it, then reload the editor. Don't copy
-anything else that came with them.
+1. Download [library.zip](https://drive.google.com/file/d/1Lu4cKtZB7ztY34Dk-NGzNb8RaT2Rcz-L/view?usp=sharing)
+   (about 1 GB) and unzip it.
+2. Put the `library` folder next to `Start Editor.bat`. The `images`, `music` and `sounds` folders
+   must be directly inside it.
+3. Reload the editor.
 
 </details>
 
