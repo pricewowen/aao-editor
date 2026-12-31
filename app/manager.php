@@ -212,12 +212,6 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 	</section>
 	
 	<section>
-		<h2><?php el('import_title'); ?></h2>
-		<p><?php el('import_summary'); ?></p>
-		<p class="centered"><a class="big button" href="import.php"><?php el('import_title'); ?></a></p>
-	</section>
-	
-	<section>
 		<h2><?php el('trial_create'); ?></h2>
 		
 		<form method="get" action="db_op.php">
@@ -294,6 +288,14 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 			</div>
 			
 		</form>
+	</section>
+	
+	<section>
+		<h2><?php el('import_title'); ?></h2>
+		<p><?php el('import_summary'); ?></p>
+		<div class="centered">
+			<a class="big button" href="import.php"><?php el('import_title'); ?></a>
+		</div>
 	</section>
 </section>
 <?php
@@ -409,8 +411,6 @@ if(isset($_GET['edit_trial_id']))
 ?>
 	<div class="centered">
 		<a href="editor.php?trial_id=<?php eu($trial->getId());?>" class="big edit button"><?php el('open_editor'); ?></a>
-		<a href="export.php?trial_id=<?php eu($trial->getId());?>" class="big button"><?php el('export_title'); ?></a>
-		<a href="export_player.php?trial_id=<?php eu($trial->getId());?>" class="big button"><?php el('player_title'); ?></a>
 	</div>
 <?php
 		}
@@ -460,9 +460,15 @@ if(isset($_GET['edit_trial_id']))
 	</form>
 	</div>
 	
+	<div class="column c2">
+	<h2><?php el('export_section'); ?></h2>
+	
+	<p><a href="export.php?trial_id=<?php eu($trial->getId());?>" class="button"><?php el('export_title'); ?></a></p>
+	<p><a href="export_player.php?trial_id=<?php eu($trial->getId());?>" class="button"><?php el('player_title'); ?></a></p>
+	</div>
+	
 	<div class="centered">
-		<a href="<?php echoDbOpDeleteTrialUrl($trial); ?>" class="big delete button"><?php el('trial_delete'); ?></a>
-		<p><?php el('delete_copy_help'); ?></p>
+		<a href="<?php echoDbOpDeleteTrialUrl($trial); ?>" class="big delete button" data-confirm="confirm_delete_trial"><?php el('trial_delete'); ?></a>
 	</div>
 <?php
 		}

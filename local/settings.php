@@ -10,6 +10,7 @@ therefore renames the author of every trial at once, and nothing else has to cha
 
 include('common_render.php');
 includeScript('layout/common.php');
+require_once __DIR__ . '/layout.php';
 
 $max_length = 40;
 $languages = array('en' => 'English', 'fr' => 'Français', 'es' => 'Español', 'de' => 'Deutsch');
@@ -40,8 +41,6 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
 	}
 }
 
-language_load_file('offline');
-
 layout_header();
 
 ?>
@@ -63,12 +62,15 @@ elseif(isset($_GET['saved']))
 }
 ?>
 	<form method="post" action="settings.php">
+		<h2><?php el('settings_name'); ?></h2>
+		<p><?php el('settings_name_help'); ?></p>
 		<label>
 			<?php el('settings_name'); ?>
 			<input type="text" name="user_name" value="<?php e($name); ?>" maxlength="<?php e($max_length); ?>" required="required" />
 		</label>
-		<p><?php el('settings_name_help'); ?></p>
 		
+		<h2><?php el('settings_language'); ?></h2>
+		<p><?php el('settings_language_help'); ?></p>
 		<label>
 			<?php el('settings_language'); ?>
 			<select name="user_language">
@@ -81,9 +83,10 @@ foreach($languages as $code => $label)
 ?>
 			</select>
 		</label>
-		<p><?php el('settings_language_help'); ?></p>
 		
-		<input type="submit" class="big" value="<?php el('settings_save'); ?>" />
+		<div class="centered">
+			<input type="submit" class="big button" value="<?php el('save'); ?>" />
+		</div>
 	</form>
 </section>
 

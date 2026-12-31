@@ -20,6 +20,7 @@ Modules.load(new Object({
 			var status = document.getElementById('player-status');
 			registerEventHandler(button, 'click', function(){
 				button.disabled = true;
+				removeClass(status, 'error');
 				document.getElementById('player-missing').hidden = document.getElementById('player-jumps').hidden = document.getElementById('player-done').hidden = true;
 				
 				var options = JSON.parse(button.getAttribute('data-trials'));
@@ -35,6 +36,7 @@ Modules.load(new Object({
 					setNodeTextContents(status, l('player_done'));
 				}, function(error){
 					var known = /^(export|player)_\w+$/.test(error.message);
+					addClass(status, 'error');
 					setNodeTextContents(status, (error.trial_title ? error.trial_title + ': ' : '')
 						+ (known ? l(error.message) : l('player_failed') + ' (' + error.message + ')'));
 				}).then(function(){
@@ -145,6 +147,11 @@ function listBuiltInFilesUsed(trial)
 // Loads a file from the editor. Returns null if it is not there.
 async function loadLocalFile(url)
 {
+	// The browser can't open other places on this PC, such as C:\a.png
+	if(!URL.canParse(url, document.baseURI) || new URL(url, document.baseURI).origin !== window.location.origin)
+	{
+		return null;
+	}
 	var response = await fetch(url);
 	return response.ok ? new Uint8Array(await response.arrayBuffer()) : null;
 }

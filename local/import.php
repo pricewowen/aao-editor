@@ -11,8 +11,7 @@ If anything fails, undo removes what was added.
 
 include('common_render.php');
 includeScript('layout/common.php');
-
-language_load_file('offline');
+require_once __DIR__ . '/layout.php';
 
 $files_dir = getCfg('trialdata_dir') . 'files/';
 
@@ -238,11 +237,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST')
 }
 
 layout_header(array(), 'import');
+layout_managerTabs('import_title');
 
 ?>
 
-<section>
-	<h1><?php el('import_title'); ?></h1>
+<section class="open">
 	<p><?php el('import_intro'); ?></p>
 	<ul>
 		<li><?php el('import_type_case'); ?></li>
@@ -250,18 +249,21 @@ layout_header(array(), 'import');
 	</ul>
 	<p><?php el('import_new'); ?></p>
 	
-	<p>
-		<input type="file" id="import-file" accept=".aaocase,.zip,.txt" aria-label="<?php el('import_choose'); ?>" />
+	<label>
+		<?php el('import_choose'); ?>
+		<input type="file" id="import-file" accept=".aaocase,.zip,.txt" />
+	</label>
+	
+	<div class="centered">
 		<button id="import-start" class="big" disabled="disabled"><?php el('import_start'); ?></button>
-	</p>
-	<p><strong id="import-status" role="status"></strong></p>
+		<p id="import-status" role="status"></p>
+	</div>
 	
 	<div id="import-result" hidden="hidden">
+		<h2><?php el('import_added'); ?></h2>
 		<ul id="import-trials"></ul>
 		<p id="import-kept" hidden="hidden"><?php el('import_kept_help'); ?></p>
 	</div>
-	
-	<p><a class="button" href="manager.php"><?php el('back_to_manager'); ?></a></p>
 </section>
 
 <?php

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="567" height="130" viewBox="0 0 567 130" role="img">
+	<title>Ace Attorney Offline Editor</title>
+	<defs>
+		<linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0.15" stop-color="#14a0ff"/>
+			<stop offset="0.95" stop-color="#033057"/>
+		</linearGradient>
+		<g id="text" font-family="Georgia, 'Times New Roman', serif" font-weight="bold" font-size="58" stroke-linejoin="round">
+			<text x="14" y="55" textLength="372" lengthAdjust="spacingAndGlyphs">Ace Attorney</text>
+			<text x="150" y="112" textLength="400" lengthAdjust="spacingAndGlyphs">Offline Editor</text>
+		</g>
+	</defs>
+	<use href="#text" fill="black" stroke="black" stroke-width="15"/>
+	<use href="#text" fill="white" stroke="white" stroke-width="7"/>
+	<use href="#text" fill="url(#blue)"/>
+</svg>

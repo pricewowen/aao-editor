@@ -10,8 +10,7 @@ which makes the case file in the browser.
 
 include('common_render.php');
 includeScript('layout/common.php');
-
-language_load_file('offline');
+require_once __DIR__ . '/layout.php';
 
 $trial = TrialMetadataHandler::getHandlerFor(intval($_GET['trial_id'] ?? 0));
 if($trial != null AND !$trial->exists())
@@ -99,55 +98,48 @@ if($trial)
 }
 
 layout_header(array(), 'export_player');
+layout_managerTabs('player_title', $trial);
 
-?>
-
-<section>
-	<h1><?php el('player_title'); ?><?php if($trial) { ?>: <?php e($trial->getTitle()); } ?></h1>
-<?php
 if(!$trial)
 {
-?>
-	<p class="error"><?php el('export_not_found'); ?></p>
-<?php
+	layout_errorSection('export_not_found');
 }
 else
 {
 ?>
+<section class="open">
 	<p><?php el('player_intro'); ?> <a href="https://github.com/TheMystery28/aao-offline-player" target="_blank" rel="noopener noreferrer">AAO Offline Player</a></p>
 	<p><?php el('player_links'); ?></p>
 <?php
 	if(count($series['parts']) > 1)
 	{
 ?>
-	<p>
-		<label>
-			<input type="checkbox" id="player-series" checked="checked" />
-			<?php elr('player_series', array('title' => $series['title'], 'count' => count($series['parts']))); ?>
-		</label>
-	</p>
+	<label>
+		<input type="checkbox" id="player-series" checked="checked" />
+		<?php elr('player_series', array('title' => $series['title'], 'count' => count($series['parts']))); ?>
+	</label>
 <?php
 	}
 ?>
-	<p>
+	<div class="centered">
 		<button id="player-start" class="big" disabled="disabled" data-trials="<?php e(json_encode($series)); ?>"><?php el('player_start'); ?></button>
-		<strong id="player-status" role="status"></strong>
-	</p>
-	
-	<div id="player-missing" hidden="hidden">
-		<p><strong><?php el('player_missing'); ?></strong></p>
-		<ul id="player-missing-list"></ul>
+		<p id="player-status" role="status"></p>
 	</div>
 	
-	<p id="player-jumps" hidden="hidden"><strong><?php el('player_jumps'); ?></strong> <span id="player-jumps-list"></span></p>
+	<div id="player-missing" hidden="hidden">
+		<h2><?php el('player_missing_title'); ?></h2>
+		<p><?php el('player_missing'); ?></p>
+		<ul id="player-missing-list" style="list-style: none; padding: 0"></ul>
+	</div>
+	
+	<div id="player-jumps" hidden="hidden">
+		<h2><?php el('export_jumps_title'); ?></h2>
+		<p><?php el('player_jumps'); ?> <span id="player-jumps-list"></span></p>
+	</div>
 	
 	<p id="player-done" hidden="hidden"><?php el('player_done_help'); ?></p>
+</section>
 <?php
 }
-?>
-	<p><a class="button" href="manager.php"><?php el('back_to_manager'); ?></a></p>
-</section>
-
-<?php
 
 layout_footer();

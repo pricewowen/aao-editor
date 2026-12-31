@@ -109,16 +109,17 @@ In the trial manager, press **Import** and choose a file:
 - A case file (`.aaocase`) from
   [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player). It can hold one
   trial, a series or a whole collection.
-- A trial's data (`.txt`), downloaded with **Export for AAO** or kept in `trials/deleted/`.
+- A trial's data (`.txt`), downloaded with **Export for Ace Attorney Online** or kept in
+  `trials/deleted/`.
 
 Everything is added as new trials, so the ones you have don't change. If someone else made
 the trial, their name is added to its title.
 
 A case file holds a copy of every image and sound. The import puts the original links back
 where it can. Some links cannot be found again, for example in cases that were first
-downloaded with aaoffline. Those files are then kept in `trials/files/`. They work on your
-PC, but won't load for other players, so host them online and update their links before you
-publish the trial.
+downloaded with Ace Attorney Offline (`aaoffline`). Those files are then kept in
+`trials/files/`. They work on your PC, but won't load for other players, so host them online
+and update their links before you publish the trial.
 
 The next start copies those files to `backups/files/`, once for all backups. Deleting a trial
 leaves its files in both places.
@@ -149,7 +150,7 @@ kept.
 You need an AAO account, and the website has to be up.
 
 1. Save the trial in the editor. In the trial manager, press **Edit**, then
-   **Export for AAO**.
+   **Export for Ace Attorney Online**.
 2. Follow the steps shown there. They copy the trial's data into a new, empty trial on the
    website.
 
@@ -196,8 +197,8 @@ commit `8d6357a`. The changes are:
   the page title.
 - `default_data.js.php`: the browser no longer caches the asset menus, so a new library shows
   up at once.
-- `editor.php`, `player.php`, `about.php`, `CSS/` and the matching scripts: this version's
-  title and credit.
+- `editor.php`, `player.php`, `about.php`, `img/title_offline.svg` and the matching scripts:
+  this version's title and credit.
 - `Javascript/form_elements.js` and `web_links.js`: custom files must be web links.
 - `Javascript/player_sound.js`: going from one part of a series to another no longer freezes,
   nor does loading a save made while no music was playing.
@@ -239,14 +240,14 @@ Thanks also to:
 - **TimeAxis**, whose community guide to running AAO locally led to this setup.
 - **TheMystery28**, whose [AAO Offline Player](https://github.com/TheMystery28/aao-offline-player)
   defines the `.aaocase` format used for import and export.
-- **falko17**, whose [aaoffline](https://github.com/falko17/aaoffline) names files in a way
-  that lets the import find their original links.
+- **falko17**, whose [Ace Attorney Offline](https://github.com/falko17/aaoffline) (`aaoffline`)
+  names files in a way that lets the import find their original links.
 
 No code from those two tools is included.
 
 Third-party work included here, with license texts in `local/licenses/` where available:
 
-- [howler.js](https://howlerjs.com) by James Simpson, GoldFire Studios (MIT).
+- [howler.js](https://howlerjs.com) by James Simpson of GoldFire Studios (MIT).
 - The [PW Extended](https://www.dafont.com/pw-extended.font) font by jeti (personal use only).
 - A sample piano track by Steven Corteus.
 - Small scripts in AAO's code from php.js (MIT) and webtoolkit.info, and code adapted from adiff

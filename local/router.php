@@ -58,4 +58,9 @@ if (preg_match('#^/files/([0-9a-f]{8}/[A-Za-z0-9_][A-Za-z0-9._-]*\.(\w+))$#D', $
 	readfile($file);
 	exit;
 }
+// PHP's server would answer with the home page in place of a missing file.
+if (!is_file($_SERVER['DOCUMENT_ROOT'] . $path)) {
+	http_response_code(404);
+	exit('Not found');
+}
 return false;

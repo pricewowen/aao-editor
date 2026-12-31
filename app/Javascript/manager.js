@@ -12,7 +12,7 @@ Modules.load(new Object({
 		
 		// Load language file.
 		Languages.setMainLanguage(user_language);
-		Languages.requestFiles(['manager'], function(){
+		Languages.requestFiles(['manager', 'offline'], function(){
 			translateNode(document.body);
 		});
 		
@@ -22,7 +22,7 @@ Modules.load(new Object({
 		while(big_delete_button = big_delete_buttons.shift())
 		{
 			registerEventHandler(big_delete_button, 'click', function(e){
-				var confirmDeletion = confirm(l('confirm_delete'));
+				var confirmDeletion = confirm(l(this.getAttribute('data-confirm') || 'confirm_delete'));
 				
 				if(!confirmDeletion)
 				{

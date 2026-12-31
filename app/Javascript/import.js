@@ -42,9 +42,11 @@ function warnBeforeLeaving(e)
 	e.returnValue = '';
 }
 
-function setImportStatus(text)
+function setImportStatus(text, is_error)
 {
-	setNodeTextContents(document.getElementById('import-status'), text);
+	var status = document.getElementById('import-status');
+	toggleClass(status, 'error', !!is_error);
+	setNodeTextContents(status, text);
 }
 
 function fillText(key, values)
@@ -434,7 +436,7 @@ async function importFile(file)
 function showImportError(error)
 {
 	// Errors from this page are named after their text. Others are unexpected, so show what they say.
-	setImportStatus(/^import_\w+$/.test(error.message) ? l(error.message) : l('import_failed') + ' (' + error.message + ')');
+	setImportStatus(/^import_\w+$/.test(error.message) ? l(error.message) : l('import_failed') + ' (' + error.message + ')', true);
 }
 
 function showImportResult(contents)

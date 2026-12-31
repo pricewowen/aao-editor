@@ -13,15 +13,6 @@ layout_header();
 ?>
 
 <section>
-	<h1><?php e(getCfg('site_name')); ?></h1>
-	
-	<dl>
-		<dt>Owen Price</dt>
-		<dd><?php el('offline_role_owen'); ?></dd>
-	</dl>
-	
-	<p><?php el('offline_based_on'); ?></p>
-	
 	<h1><?php el('about_aao'); ?></h1>
 	
 	<h2><?php el('aao_core_team'); ?></h2>
@@ -84,6 +75,16 @@ layout_header();
 	 	<dd>Lind - Laura Frost</dd>
 	 	<dd>mercurialSK - Ranger Justice</dd>
 		<dd>Tear - Jonathan Lebrun</dd>
+	</dl>
+	
+	<h2><?php el('offline_version'); ?></h2>
+	
+	<dl>
+		<dt>Owen Price</dt>
+		<dd><?php el('offline_role_owen'); ?></dd>
+		
+		<dt>TheMystery28</dt>
+		<dd><?php el('offline_role_player'); ?></dd>
 	</dl>
 	
 </section>

@@ -71,6 +71,7 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title><?php e(getCfg('site_name'));?></title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
 	<link rel="stylesheet" type="text/css" href="CSS/style_main.css" />
 	<link rel="stylesheet" type="text/css" href="CSS/style_form.css" />
 <?php
@@ -87,7 +88,7 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 </head>
 <body>
 	<header class="tall s<?php e(rand(1, 4)); ?>">
-		<h1 id="title"><span class="offline-title"><?php e(getCfg('site_name')); ?></span></h1>
+		<h1 id="title"><img src="img/title_offline.svg" alt="<?php e(getCfg('site_name')); ?>" /></h1>
 		
 		<nav>
 			<a href="manager.php"><?php el('manager'); ?></a>
@@ -105,12 +106,10 @@ function layout_footer()
 	//global $db; e($db->sql_num_queries()); // Uncomment to show number of sql queries for debug
 ?>
 		<footer>
-			<p><?php el('offline_credit'); ?></p>
+			<p><?php elr('offline_credit', array('year' => date('Y'))); ?><br />
+			<?php el('offline_capcom'); ?></p>
 			
-			<p><?php elr('copyright_aao', array('year' => date('Y'))); ?><br />
-			<?php el('copyright_capcom'); ?></p>
-			
-			<p><strong><?php el('disclaimer_title'); ?>:</strong> <?php el('disclaimer_text'); ?></p>
+			<p><strong><?php el('disclaimer_title'); ?>:</strong> <?php el('offline_disclaimer'); ?></p>
 		</footer>
 	</div>
 	

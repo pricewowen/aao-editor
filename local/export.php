@@ -7,8 +7,7 @@ Served by router.php with app/ as the working directory.
 
 include('common_render.php');
 includeScript('layout/common.php');
-
-language_load_file('offline');
+require_once __DIR__ . '/layout.php';
 
 $trial = TrialMetadataHandler::getHandlerFor(intval($_GET['trial_id'] ?? 0));
 $contents = null;
@@ -42,53 +41,48 @@ else
 }
 
 layout_header(array(), 'export');
+layout_managerTabs('export_title', $trial);
 
-?>
-
-<section>
-	<h1><?php el('export_title'); ?><?php if($trial) { ?>: <?php e($trial->getTitle()); } ?></h1>
-<?php
 if($error)
 {
-?>
-	<p class="error"><?php el($error); ?></p>
-<?php
+	layout_errorSection($error, $trial);
 }
 else
 {
 	$file_name = trim(preg_replace('/[^\p{L}\p{N}]+/u', '-', $trial->getTitle()), '-');
 ?>
+<section class="open">
 	<p><?php el('export_intro'); ?></p>
 	
 	<div id="export-files" hidden="hidden">
-		<p><strong><?php el('export_files'); ?></strong></p>
-		<ul id="export-files-list"></ul>
+		<h2><?php el('export_files_title'); ?></h2>
+		<p><?php el('export_files'); ?></p>
+		<ul id="export-files-list" style="list-style: none; padding: 0"></ul>
 	</div>
 	
 	<div id="export-jumps" hidden="hidden">
-		<p><strong><?php el('export_jumps'); ?></strong> <span id="export-jumps-list"></span></p>
+		<h2><?php el('export_jumps_title'); ?></h2>
+		<p><?php el('export_jumps'); ?> <span id="export-jumps-list"></span></p>
 	</div>
 	
+	<h2><?php el('export_steps'); ?></h2>
 	<ol>
 		<li><?php el('export_step_create'); ?></li>
-		<li>
-			<?php el('export_step_copy'); ?><br />
-			<button id="export-copy" class="big"><?php el('export_copy'); ?></button>
-			<button id="export-download" class="big"><?php el('export_download'); ?></button>
-			<strong id="export-status" role="status"></strong>
-		</li>
+		<li><?php el('export_step_copy'); ?></li>
 		<li><?php el('export_step_paste'); ?> <a href="https://aaonline.fr/save.php" target="_blank" rel="noopener noreferrer">aaonline.fr/save.php</a></li>
 		<li><?php el('export_step_check'); ?></li>
 	</ol>
 	
+	<h2><?php el('export_data'); ?></h2>
 	<textarea id="export-data" rows="8" style="width: 100%; box-sizing: border-box;" readonly="readonly" spellcheck="false"
 		aria-label="<?php el('export_data'); ?>" data-file-name="<?php e($file_name === '' ? 'trial' : $file_name); ?>.txt"><?php e($contents); ?></textarea>
+	<div class="centered">
+		<button id="export-copy" class="big"><?php el('export_copy'); ?></button>
+		<button id="export-download" class="big"><?php el('export_download'); ?></button>
+		<p id="export-status" role="status"></p>
+	</div>
+</section>
 <?php
 }
-?>
-	<p><a class="button" href="manager.php"><?php el('back_to_manager'); ?></a></p>
-</section>
-
-<?php
 
 layout_footer();

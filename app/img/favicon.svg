@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+	<title>Ace Attorney Offline Editor</title>
+	<defs>
+		<linearGradient id="blue" x1="0" y1="8" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+			<stop offset="0.1" stop-color="#14a0ff"/>
+			<stop offset="1" stop-color="#033057"/>
+		</linearGradient>
+		<path id="a" fill-rule="evenodd" stroke-linejoin="round" d="M27 6H38L53 50H58V58H34V50H40L37.6 43H20.6L18 50H24V58H6V50H10.5ZM29.4 19.5L23.2 36H35Z"/>
+	</defs>
+	<use href="#a" fill="black" stroke="black" stroke-width="12"/>
+	<use href="#a" fill="white" stroke="white" stroke-width="6"/>
+	<use href="#a" fill="url(#blue)"/>
+</svg>

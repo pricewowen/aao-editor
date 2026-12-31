@@ -28,6 +28,7 @@ else
 }
 ?>
 	</title>
+	<link rel="icon" type="image/svg+xml" href="img/favicon.svg" />
 	<link rel="stylesheet" type="text/css" href="CSS/style_main.css" />
 	<link rel="stylesheet" type="text/css" href="CSS/style_form.css" />
 	<link rel="stylesheet" type="text/css" href="CSS/editor_global.css" />
