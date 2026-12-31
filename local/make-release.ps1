@@ -13,7 +13,7 @@ try {
     if (-not (Test-Path "$root\php\php.exe")) { throw 'PHP is missing. Run Start Editor.bat once, then try again.' }
 
     New-Item -ItemType Directory -Force $out, "$root\release" | Out-Null
-    foreach ($item in 'app', 'local', 'README.md', 'Start Editor.bat') {
+    foreach ($item in 'app', 'docs', 'local', 'README.md', 'Start Editor.bat') {
         Copy-Item "$root\$item" $out -Recurse
     }
     Remove-Item "$out\local\make-release.ps1"

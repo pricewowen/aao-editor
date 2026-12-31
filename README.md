@@ -6,6 +6,7 @@
 
 Offline editor by **Owen Price**
 
+[Screenshots](#screenshots) ·
 [Get started](#get-started) ·
 [Your trials](#your-trials) ·
 [Share and import](#share-and-import) ·
@@ -25,6 +26,25 @@ Offline editor by **Owen Price**
 > [!NOTE]
 > This is a free, unofficial fan project. It is not affiliated with Capcom or the Ace Attorney
 > Online team.
+
+## Screenshots
+
+<div align="center">
+
+<img src="docs/images/editor.png" alt="The Storyboard tab of the trial editor" width="800"><br>
+<b>Trial editor.</b> Write your case frame by frame, with characters, evidence, music and sounds.
+
+<br>
+
+<img src="docs/images/player.png" alt="A trial being played" width="800"><br>
+<b>Player.</b> Test your trial, or play it from start to finish.
+
+<br>
+
+<img src="docs/images/manager.png" alt="The trial manager with a list of trials" width="800"><br>
+<b>Trial manager.</b> Create, import and open all your trials in one place.
+
+</div>
 
 ## Get started
 
@@ -131,8 +151,8 @@ trial on the website, host those files online. The export page lists them for yo
 
 ## Credits
 
-**Ace Attorney Offline Editor** was created by **Owen Price**. It is built on Ace Attorney
-Online and would not exist without it.
+**Ace Attorney Offline Editor** was created by **Owen Price** (known as **Aoiakaishioni** on
+Ace Attorney Online). It is built on Ace Attorney Online and would not exist without it.
 
 **Ace Attorney Online** was founded in 2006 by **Unas**, its developer and administrator, and
 **Spparrow**, who had the original idea. The editor and player are the work of Unas and the AAO
