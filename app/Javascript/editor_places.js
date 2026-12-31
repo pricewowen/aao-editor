@@ -27,6 +27,17 @@ Modules.load(new Object({
 
 //INDEPENDENT INSTRUCTIONS
 
+// A new place starts with the first background of the list, which is the one shown as selected
+function insertNewPlace(index)
+{
+	var new_place = createAndInsertDataRow('places', index);
+	new_place.background = {
+		image: createFormElement('default_background').getValue() || '',
+		external: false,
+		hidden: false
+	};
+}
+
 function getPlaceRow(place_index)
 {
 	var place_data = trial_data.places[place_index];
@@ -46,12 +57,7 @@ function getPlaceRow(place_index)
 		
 		registerEventHandler(insert_link, 'click', function()
 		{
-			var new_place = createAndInsertDataRow('places', getRowIndexById('places', place_data.id));
-			new_place.background = {
-				image:"",
-				external: false,
-				hidden: false
-			};
+			insertNewPlace(getRowIndexById('places', place_data.id));
 			reInitCellSectionContent();
 		}, false);
 		outer_cell.appendChild(insert_link);
@@ -134,12 +140,7 @@ function getPlaceInsertRow()
 	insert_link.setAttribute('data-locale-content', 'add_place');
 	
 	registerEventHandler(insert_link, 'click', function(){
-		var new_place = createAndInsertDataRow('places');
-		new_place.background = {
-			image:"",
-			external: false,
-			hidden: false
-		};
+		insertNewPlace();
 		reInitCellSectionContent();
 	}, false);
 	

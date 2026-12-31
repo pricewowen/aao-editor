@@ -2,7 +2,7 @@
 "not_loaded" : "Der Fall konnte nicht geladen werden",
 "trial_edited_since_save" : "Der Fall wurde bearbeitet, seit Du dein Spiel gespeichert hast. Dies könnte zu Problemen im Gameplay führen.",
 "trial_doesnt_match_save" : "Der Spielstand gehört nicht zu diesem Fall.",
-"tech_save_env_not_initialised" : "Das Speichersystem konnte nicht korrekt initialisiert werden. Bitte melde Dich im Forum und hinterlasse einen Link zu dieser Seite.",
+"tech_save_env_not_initialised" : "Das Speichersystem konnte nicht korrekt initialisiert werden. Lade die Seite neu, um es noch einmal zu versuchen.",
 
 
 "start" : "Start",
@@ -55,5 +55,6 @@
 "debug_frames" : "Frame",
 "show_frame" : "Zu Frame springen",
 
-"text_engine_missing_closing_tag" : "Ein schließender Tag eines Texteffekts fehlt. Das Spiel kann nicht fortgesetzt werden."
+"text_engine_missing_closing_tag" : "Ein schließender Tag eines Texteffekts fehlt. Das Spiel kann nicht fortgesetzt werden.",
+"enter": "Bestätigen"
 }

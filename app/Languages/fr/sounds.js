@@ -2,7 +2,7 @@
 "default_sounds_Avale" : "Expressions vocales|Gloups",
 "default_sounds_Awe" : "Expressions vocales|Oh non!",
 "default_sounds_Baffe" : "Expressions vocales|Baffe",
-"default_sounds_Bourde" : "",
+"default_sounds_Bourde" : "Expressions vocales|Bourde",
 "default_sounds_Bwaaah" : "Tribunal|Pénalité",
 "default_sounds_ClacManfred" : "Expressions vocales|Claquement de doigts",
 "default_sounds_Coup" : "Tribunal|Jeu terminé",

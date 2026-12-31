@@ -16,8 +16,8 @@ Modules.load(new Object({
 			translateNode(document.body);
 		});
 		
-		// Enable warning on big deletion buttons
-		var big_delete_buttons = Array.prototype.slice.call(document.querySelectorAll('.big.delete.button'));
+		// Enable warning on deletion buttons
+		var big_delete_buttons = Array.prototype.slice.call(document.querySelectorAll('.big.delete.button, [data-confirm]'));
 		var big_delete_button;
 		while(big_delete_button = big_delete_buttons.shift())
 		{

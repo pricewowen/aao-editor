@@ -395,6 +395,12 @@ function getParameterValInput(param_def, current_value, var_env, interactive)
 // Get parameter input for a computable value : one or several expression fields
 function getParameterXprInput(param_def, current_value)
 {
+	if(areOnlyRawParameters(current_value))
+	{
+		// Show a raw value as the expression that gives it
+		current_value = prefixXprParameters(computeParameters(current_value), true);
+	}
+	
 	var computed_value = computeParameters(current_value, null, true);
 	
 	if(param_def.type in type_definitions)
@@ -451,6 +457,19 @@ function getTypeFieldExpressionInput(type_def, current_value)
 			root_element.setValue = function(new_value) { debugger; };
 			
 			return root_element;
+			break;
+		
+		case 'alternative':
+			// Several possible structures : use the one of the current value
+			var fields = {};
+			if(!is_scalar(current_value))
+			{
+				for(var name in current_value)
+				{
+					fields[name] = { nature: 'scalar' };
+				}
+			}
+			return getTypeFieldExpressionInput(Object.keys(fields).length > 0 ? { nature: 'object', fields: fields } : { nature: 'scalar' }, current_value);
 			break;
 		
 		default:

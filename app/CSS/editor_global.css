@@ -15,6 +15,48 @@ body > header h1 {
 	right: 600px;
 }
 
+/* Narrow windows: title and buttons on one line, tabs below */
+
+@media (max-width: 900px) {
+	header.compact
+	{
+		flex-wrap: wrap;
+		height: 64px;
+		overflow: hidden;
+	}
+	
+	header.compact > *
+	{
+		line-height: 32px;
+	}
+	
+	header.compact h1
+	{
+		flex: 1 1 0;
+		height: 32px;
+		white-space: nowrap;
+	}
+	
+	header.compact nav
+	{
+		order: 4;
+		box-sizing: border-box;
+		width: 100%;
+		overflow-x: auto;
+	}
+	
+	header.compact aside + nav
+	{
+		border-right: none;
+	}
+	
+	div.full_editor
+	{
+		box-sizing: border-box;
+		min-width: min(690px, 100%);
+	}
+}
+
 /* Docked content area */
 
 body #content {

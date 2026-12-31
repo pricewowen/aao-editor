@@ -27,6 +27,13 @@ Modules.load(new Object({
 
 //INDEPENDENT INSTRUCTIONS
 
+// A new row starts with the first entry of the list, which is the one shown as selected
+function insertNewPopup(index)
+{
+	var row = createAndInsertDataRow('popups', index);
+	row.path = createFormElement('default_popup').getValue() || '';
+}
+
 function getPopupRow(popup_index)
 {
 	var popup_data = trial_data.popups[popup_index];
@@ -46,7 +53,7 @@ function getPopupRow(popup_index)
 		
 		registerEventHandler(insert_link, 'click', function()
 		{
-			createAndInsertDataRow('popups', getRowIndexById('popups', popup_data.id));
+			insertNewPopup(getRowIndexById('popups', popup_data.id));
 			reInitCellSectionContent();
 		}, false);
 		outer_cell.appendChild(insert_link);
@@ -178,7 +185,7 @@ function getPopupInsertRow()
 	insert_link.setAttribute('data-locale-content', 'add_popup');
 	
 	registerEventHandler(insert_link, 'click', function(){
-		createAndInsertDataRow('popups');
+		insertNewPopup();
 		reInitCellSectionContent();
 	}, false);
 	

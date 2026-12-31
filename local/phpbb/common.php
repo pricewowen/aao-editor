@@ -70,13 +70,15 @@ class db
 	
 	public function sql_query($query)
 	{
-		if($res = $this->db_file->query($query))
+		if($res = @$this->db_file->query($query))
 		{
 			return $res;
 		}
 		else
 		{
-			die($query . "\n -> " . $this->db_file->lastErrorMsg());
+			http_response_code(500);
+			die('The trial database (trials/trials.sqlite) could not be read or changed: ' . htmlspecialchars($this->db_file->lastErrorMsg())
+				. '. If this keeps happening, close the editor and copy the files of the newest folder in backups into trials.');
 		}
 	}
 	

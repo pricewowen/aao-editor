@@ -466,8 +466,8 @@
 
 "saving_requires_conversion" : "WARNING : you are about to save your trial in the AAOV6 format.\n\nThis conversion is a one-way process : you will not be able to play or edit this trial on the AAOV5 engine anymore.",
 "saving_denied" : "Failed to save : you don't have the permission to save this trial",
-"saving_bad_request" : "Failed to save : the server received a malformed set of data. Please retry.\nIf the problem persists, please report this problem on the forums, giving also the information below :",
-"saving_failed" : "Failed to save for an unknown reason. Please retry.\nIf the problem persists, please report this bug in the forums.",
+"saving_bad_request" : "Failed to save : the server received a malformed set of data. Please retry.\nIf the problem persists, the information below can help to find the cause :",
+"saving_failed" : "Failed to save for an unknown reason. Please retry.\nIf the problem persists, check that the disk has free space and that no other program is using the trials folder.",
 "editor_confirm_exit" : "There are unsaved changes on your trial. Do you really want to close the editor ?",
 
 

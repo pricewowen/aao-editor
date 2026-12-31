@@ -175,6 +175,16 @@ function createIntegerInput(natural, max)
 	
 	element.previousValue = '';
 	
+	// Offline version: also check text that was pasted or dropped with the mouse
+	registerEventHandler(element, 'change', function()
+	{
+		if(!element.canBe(element.value))
+		{
+			element.value = parseInt(element.value) > max ? max : element.previousValue;
+		}
+		element.previousValue = element.value;
+	}, false);
+	
 	registerEventHandler(element, 'keyup', function(e)
 	{
 		if(!element.canBe(element.value))
@@ -284,7 +294,7 @@ function parseUri(uri)
 	var sub_delims_chars = '!$&\'()*+,;=';
 	var pct_encoded_regexp = '%[0-9A-Fa-f]{2}';
 	var pchar_regexp = '(?:[:@ ' + sub_delims_chars + unreserved_chars + ']|' + pct_encoded_regexp + ')'; // Space isn't accepted as per the spec, but UAs accept them by automatically urlencoding them
-	var basic_uri_regexp = '^(' + scheme_regexp + '):(.*?)(?:\\?((?:' + pchar_regexp + ' | [?/])*))?(?:#((?:' + pchar_regexp + ' | [?/])*))?$';
+	var basic_uri_regexp = '^(' + scheme_regexp + '):(.*?)(?:\\?((?:' + pchar_regexp + '|[?/])*))?(?:#((?:' + pchar_regexp + '|[?/])*))?$';
 	
 	var basicUriReg = new RegExp(basic_uri_regexp);
 	
@@ -380,7 +390,8 @@ function parseUri(uri)
 
 // Offline version: only accept files that are hosted online, so that a trial also works for other players.
 // The element keeps its last accepted value until a web link is entered.
-function acceptOnlyWebLinks(element)
+// isExpectedFile gets a link and tells whether it looks like the right kind of file. If not, it is accepted but marked.
+function acceptOnlyWebLinks(element, isExpectedFile)
 {
 	var accepted = '';
 	
@@ -399,10 +410,13 @@ function acceptOnlyWebLinks(element)
 	{
 		var typed = element.value.trim();
 		
-		if(typed === '' || typed === String(accepted) || isWebLink(typed))
+		var unchanged = typed === '' || typed === String(accepted);
+		
+		if(unchanged || isWebLink(typed))
 		{
 			element.value = typed;
 			accepted = typed;
+			toggleClass(element, 'bad_value', !unchanged && !isExpectedFile(typed));
 			element.setCustomValidity('');
 		}
 		else
@@ -418,65 +432,39 @@ function createUriInput()
 {
 	var element = createStringInput();
 	
-	function checkSyntax()
+	acceptOnlyWebLinks(element, function(uri)
 	{
-		//check if the URL syntax is correct
-		var uri = element.getValue();
-		
-		toggleClass(element, 'bad_value', !parseUri(uri));
-	}
+		return !!parseUri(new URL(uri).href);
+	});
 	
-	registerEventHandler(element, 'change', checkSyntax, false);
+	return element;
+}
+
+function createFileUriInput(extensions, mimes)
+{
+	var element = createStringInput();
 	
-	acceptOnlyWebLinks(element);
+	acceptOnlyWebLinks(element, function(uri)
+	{
+		// Browsers encode accents and other special characters by themselves
+		var parsed_uri = parseUri(new URL(uri).href);
+		return !!parsed_uri && (
+			(!!parsed_uri.file_ext && extensions.indexOf(parsed_uri.file_ext.toLowerCase()) !== -1) || 
+			(!!parsed_uri.mime && mimes.indexOf(parsed_uri.mime) !== -1)
+		);
+	});
 	
 	return element;
 }
 
 function createImageUriInput()
 {
-	var element = createStringInput();
-	
-	function checkSyntax()
-	{
-		//check if the URL syntax is correct
-		var uri = element.getValue();
-		
-		var parsed_uri = parseUri(uri);
-		toggleClass(element, 'bad_value', !(parsed_uri && (
-			(parsed_uri.file_ext && (['jpg', 'jpeg', 'png', 'gif'].indexOf(parsed_uri.file_ext) !== -1)) || 
-			(parsed_uri.mime && (['image/jpeg', 'image/png', 'image/gif'].indexOf(parsed_uri.mime) !== -1))
-		)));
-	}
-	
-	registerEventHandler(element, 'change', checkSyntax, false);
-	
-	acceptOnlyWebLinks(element);
-	
-	return element;
+	return createFileUriInput(['jpg', 'jpeg', 'png', 'gif', 'webp'], ['image/jpeg', 'image/png', 'image/gif', 'image/webp']);
 }
 
 function createSoundUriInput()
 {
-	var element = createStringInput();
-	
-	function checkSyntax()
-	{
-		//check if the URL syntax is correct
-		var uri = element.getValue();
-		
-		var parsed_uri = parseUri(uri);
-		toggleClass(element, 'bad_value', !(parsed_uri && (
-			(parsed_uri.file_ext && (['mp3'].indexOf(parsed_uri.file_ext) !== -1)) || 
-			(parsed_uri.mime && (['audio/mpeg', 'audio/mp3'].indexOf(parsed_uri.mime) !== -1))
-		)));
-	}
-	
-	registerEventHandler(element, 'change', checkSyntax, false);
-	
-	acceptOnlyWebLinks(element);
-	
-	return element;
+	return createFileUriInput(['mp3'], ['audio/mpeg', 'audio/mp3']);
 }
 
 function createColourInput() 

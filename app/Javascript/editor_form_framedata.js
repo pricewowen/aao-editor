@@ -208,6 +208,13 @@ function createProfileSelect(parameters)
 	return createSelect(profiles);
 }
 
+// Poses without a name of their own are shown by number
+function getDefaultPoseName(base, number)
+{
+	var key = 'default_sprites_' + base + '_' + number;
+	return l(key) !== key ? l(key) : lr('default_pose', {number: number});
+}
+
 function createSpriteSelect(parameters)
 {
 	var profile_id = parameters.profile_id;
@@ -278,7 +285,7 @@ function createSpriteSelect(parameters)
 				(function(i){
 					sprites.push(new Object({
 						type: SELECT_OPTION,
-						lang: 'default_sprites_'+profile.base+'_'+i,
+						name: getDefaultPoseName(profile.base, i),
 						value: -i,
 						previewGen: function(container){
 							var char_desc = getCharacterDescriptor(new Object({
@@ -314,7 +321,7 @@ function createSpriteSelect(parameters)
 			(function(i){
 				sprites.push(new Object({
 					type: SELECT_OPTION,
-					lang: 'default_sprites_Juge_'+i,
+					name: getDefaultPoseName('Juge', i),
 					value: -i,
 					previewGen: function(container){
 						var char_desc = getCharacterDescriptor(new Object({

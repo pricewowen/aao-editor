@@ -2,7 +2,7 @@
 "not_loaded" : "The trial could not be loaded",
 "trial_edited_since_save" : "The trial has been edited since you saved your game. This might result in an inconsistent game.",
 "trial_doesnt_match_save" : "The save you provided was not created on this trial.",
-"tech_save_env_not_initialised" : "The saving environment was not initialised properly. Saving is disabled. Please report this issue on the forums and give a link to this page.",
+"tech_save_env_not_initialised" : "The saving environment was not initialised properly. Saving is disabled. Reload the page to try again.",
 
 
 "start" : "Start",
@@ -55,5 +55,6 @@
 "debug_frames" : "Frames",
 "show_frame" : "Watch another frame",
 
-"text_engine_missing_closing_tag" : "A closing tag for a text effect is missing. The game cannot continue."
+"text_engine_missing_closing_tag" : "A closing tag for a text effect is missing. The game cannot continue.",
+"enter": "Confirm"
 }

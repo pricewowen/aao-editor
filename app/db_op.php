@@ -139,6 +139,13 @@ if(isset($_GET['mode']))
 					{
 						case 'setTitle':
 							$sequence->$op($val);
+							
+							// The series is found by its title, so go back to it under the new one
+							if(isset($_GET['redirect']))
+							{
+								$new_id = TrialMetadataHandlerV5::getV5SequenceId($sequence->getAuthor()->getId(), $sequence->getLanguage(), $val);
+								$_GET['redirect'] = preg_replace('/(?<=[?&]edit_sequence_id=)[^&]*/', rawurlencode($new_id), $_GET['redirect']);
+							}
 							break;
 						
 						case 'moveUpEltAt':

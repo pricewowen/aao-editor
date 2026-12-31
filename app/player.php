@@ -20,7 +20,7 @@ include('trial.js.php');
 <?php 
 if($trial)
 {
-	echo $trial->getTitle();
+	echo htmlspecialchars($trial->getTitle(), ENT_QUOTES, 'UTF-8');
 }
 else
 {
@@ -44,7 +44,7 @@ else
 <?php 
 if($trial)
 {
-	echo $trial->getTitle();
+	echo htmlspecialchars($trial->getTitle(), ENT_QUOTES, 'UTF-8');
 }
 else
 {

@@ -4,10 +4,11 @@
 
 **Portable offline version of the [Ace Attorney Online](https://aaonline.fr) trial editor.**
 
-Offline editor by **Owen Price**
+Offline editor by **Owen Price** (**Aoiakaishioni**)
 
 [Screenshots](#screenshots) ·
 [Get started](#get-started) ·
+[Compatibility](#compatibility) ·
 [Your trials](#your-trials) ·
 [Share and import](#share-and-import) ·
 [Help](#help) ·
@@ -48,8 +49,6 @@ Offline editor by **Owen Price**
 
 ## Get started
 
-You need a 64-bit Windows PC and an up-to-date web browser.
-
 1. **Download** the file ending in `windows-x64.zip` from the
    [Releases page](https://github.com/pricewowen/aao-editor/releases) and unzip it.
 2. **Double-click `Start Editor.bat`.** Windows may warn you that the file came from the
@@ -58,19 +57,28 @@ You need a 64-bit Windows PC and an up-to-date web browser.
 4. **Create a trial** in **Manager**. Then press **Edit** and **Open in editor**.
 
 > [!IMPORTANT]
-> Keep the black window open while you work. When you are done, save your trial and close that
-> window.
+> Keep the Command Prompt window open while you work. When you are done, save your trial and
+> close that window.
+
+## Compatibility
+
+| | Details |
+| --- | --- |
+| **System** | 64-bit Windows, tested on Windows 11 |
+| **Browser** | An up-to-date browser, tested in Edge and Chrome |
+| **Ace Attorney Online** | Built from its public code [of December 23, 2024](https://bitbucket.org/AceAttorneyOnline/aao-game-creation-engine/commits/8d6357ab8e676c22d6627d624a801c2d429d9867) |
+| **Trials** | AAO's version 6 format. Older formats can't be imported |
+| **Languages** | English, French, German and Spanish |
+| **Internet** | Not needed, except for images and sounds linked from websites |
 
 ## Your trials
 
-Your trials are in the `trials` folder. **Keep it safe.** If anything has changed, the editor
-copies them to the `backups` folder each time it starts.
+Your trials are in the `trials` folder. **Keep it safe.** Each time the editor starts, it copies
+them to the `backups` folder if anything has changed.
 
-**Your own images and sounds** must be links to files hosted online. They need an internet
-connection to load.
-
-**AAO's default images and sounds** are not all included, only a small sample. If something
-is missing in a trial, see below.
+- **Your own images and sounds** must be links to files hosted online.
+- **AAO's default images and sounds** are not all included, only a small sample. You can add the
+  rest below.
 
 <details>
 <summary><b>Add AAO's full set of images and sounds</b></summary>
@@ -80,15 +88,6 @@ is missing in a trial, see below.
 If you have a copy of AAO's default files, make a folder named `library` next to `trials`. Put
 the `images`, `music` and `sounds` folders inside it, then reload the editor. Don't copy
 anything else that came with them.
-
-</details>
-
-<details>
-<summary><b>Get a deleted trial back</b></summary>
-
-<br>
-
-In **Manager**, press **Import** and choose the trial's file from the `trials/deleted` folder.
 
 </details>
 
@@ -130,14 +129,13 @@ Save your trial first. The export buttons are in **Manager**, under **Edit**.
 | Play or share my trial in AAO Offline Player | Press **Export for AAO Offline Player**, then import the file in the player. |
 | Put my trial on the website | Press **Export for Ace Attorney Online** and follow the steps. The website has to be up. |
 
-Importing never changes the trials you already have.
+Importing never changes the trials you already have. Some images and sounds of an imported case
+may be only on your PC. Host those online before you put the trial on the website. The export
+page lists them.
 
 > [!TIP]
 > If AAO Offline Player lists some files as failed, press its **Retry** button. To update a case
 > that is already in the player, delete it there first.
-
-Imported cases can contain images and sounds that are only on your PC. Before you put such a
-trial on the website, host those files online. The export page lists them for you.
 
 ## Help
 
@@ -145,13 +143,15 @@ trial on the website, host those files online. The export page lists them for yo
 | --- | --- |
 | The page does not load | Run `Start Editor.bat` again and keep its window open. |
 | "PHP cannot start" | Install the [Microsoft Visual C++ runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe), then try again. |
+| "trials.sqlite is empty or damaged" | Restore a backup, as explained in [Your trials](#your-trials). |
+| A trial was deleted by mistake | Press **Import** in **Manager** and choose its file from the `trials/deleted` folder. |
 | Images or music are missing | They may be [AAO files you don't have](#your-trials), or links that no longer work. |
 | A link turns red and is not saved | It has to be a link to a file hosted online, starting with `http://` or `https://`. |
 | Something else | [Open an issue](https://github.com/pricewowen/aao-editor/issues). If there is a file named `errors.log` in the `php` folder, include it. |
 
 ## Credits
 
-**Ace Attorney Offline Editor** was created by **Owen Price** (known as **Aoiakaishioni** on
+**Ace Attorney Offline Editor** was created by **Owen Price** (**Aoiakaishioni** on
 Ace Attorney Online). It is built on Ace Attorney Online and would not exist without it.
 
 **Ace Attorney Online** was founded in 2006 by **Unas**, its developer and administrator, and

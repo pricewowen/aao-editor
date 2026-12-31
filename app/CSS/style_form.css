@@ -43,6 +43,23 @@ textarea.bad_value {
 	background: #fdd;
 }
 
+/* Text fields and checkboxes of the manager and the pages around it, to match the drop-down lists and buttons */
+.site-page input[type="text"],
+.site-page textarea {
+	padding: 3px;
+	
+	border: thin solid grey;
+	border-radius: 4px;
+
+	background: white;
+	color: black;
+	font-size: 1em;
+}
+
+.site-page input[type="checkbox"] {
+	accent-color: #8C481B;
+}
+
 /* Wrapped selects */
 .select-wrapper
 {

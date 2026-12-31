@@ -28,8 +28,20 @@ else
 	else
 	{
 		// Trials in an older format come out converted to the current one.
-		$json = $file->getTrialData();
-		if(is_array(json_decode($json, true)))
+		try
+		{
+			$json = $file->getTrialData();
+		}
+		catch(Exception $e)
+		{
+			$json = null;
+		}
+		
+		if($json === null)
+		{
+			$error = 'error_file_read';
+		}
+		elseif(is_array(json_decode($json, true)))
 		{
 			$contents = "//Definition//Def6\n" . $json;
 		}

@@ -77,7 +77,7 @@ function getProfileRow(profile_index)
 			clone_button.setAttribute('data-locale-content', 'clone');
 			registerEventHandler(clone_button, 'click', function()
 			{
-				createAndInsertDataRowFromPreset('profiles', getRowIndexById('profiles', profile_data.id) + 1, profile_data);
+				createAndInsertDataRowFromPreset('profiles', getRowIndexById('profiles', profile_data.id) + 1, outer_cell.getData());
 				reInitCellSectionContent();
 			}, false);
 			cr_elt_actions.appendChild(clone_button);

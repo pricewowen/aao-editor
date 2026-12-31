@@ -27,6 +27,13 @@ Modules.load(new Object({
 
 //INDEPENDENT INSTRUCTIONS
 
+// A new row starts with the first entry of the list, which is the one shown as selected
+function insertNewSound(index)
+{
+	var row = createAndInsertDataRow('sounds', index);
+	row.path = createFormElement('default_sound').getValue() || '';
+}
+
 function getSoundRow(sound_index)
 {
 	var sound_data = trial_data.sounds[sound_index];
@@ -45,7 +52,7 @@ function getSoundRow(sound_index)
 	
 		registerEventHandler(insert_link, 'click', function()
 		{
-			createAndInsertDataRow('sounds', getRowIndexById('sounds', sound_data.id));
+			insertNewSound(getRowIndexById('sounds', sound_data.id));
 			reInitCellSectionContent();
 		}, false);
 		outer_cell.appendChild(insert_link);
@@ -174,7 +181,7 @@ function getSoundInsertRow()
 	insert_link.setAttribute('data-locale-content', 'add_sound');
 	
 	registerEventHandler(insert_link, 'click', function(){
-		createAndInsertDataRow('sounds');
+		insertNewSound();
 		reInitCellSectionContent();
 	}, false);
 	

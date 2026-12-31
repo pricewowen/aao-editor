@@ -73,7 +73,7 @@ function getEvidenceRow(evidence_index)
 			clone_button.setAttribute('data-locale-content', 'clone');
 			registerEventHandler(clone_button, 'click', function()
 			{
-				createAndInsertDataRowFromPreset('evidence', getRowIndexById('evidence', evidence_data.id) + 1, evidence_data);
+				createAndInsertDataRowFromPreset('evidence', getRowIndexById('evidence', evidence_data.id) + 1, outer_cell.getData());
 				reInitCellSectionContent();
 			}, false);
 			cr_elt_actions.appendChild(clone_button);

@@ -18,7 +18,14 @@ Modules.load(new Object({
 //EXPORTED FUNCTIONS
 function getObjectDescriptor(obj_desc, subdir)
 {
-	if(obj_desc.image || obj_desc.image === '')
+	if('image' in obj_desc && !obj_desc.image)
+	{
+		// No image chosen yet : leave it empty
+		return new Object({
+			colour: 'transparent'
+		});
+	}
+	else if(obj_desc.image)
 	{
 		//if image, fetch the uri
 		return new Object({

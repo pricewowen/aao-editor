@@ -466,8 +466,8 @@
 
 "saving_requires_conversion" : "ATTENTION : Vous aller sauvegarder votre procès au format AAOv6.\n\nCette conversion est irréversible : vous ne pourrez plus jouer ou éditer votre procès sur AAOv5.",
 "saving_denied" : "Échec de la sauvegarde : vous n'avez pas la permission d'éditer ce procès",
-"saving_bad_request" : "Échec de la sauvegarde : le serveur a reçu des données corrompues. Veuillez réeesayer.\nSi le problème persiste, signalez ce bug sur le forum, en donnant les informations ci-dessous :",
-"saving_failed" : "Échec de la sauvegarde pour une raison inconnue. Veuillez réessayer.\nSi le problème persiste, signalez ce bug sur le forum.",
+"saving_bad_request" : "Échec de la sauvegarde : le serveur a reçu des données corrompues. Veuillez réessayer.\nSi le problème persiste, les informations ci-dessous peuvent aider à en trouver la cause :",
+"saving_failed" : "Échec de la sauvegarde pour une raison inconnue. Veuillez réessayer.\nSi le problème persiste, vérifiez qu'il reste de la place sur le disque et qu'aucun autre programme n'utilise le dossier trials.",
 "editor_confirm_exit" : "Il y a des modifications non-sauvegardées sur votre procès. Voulez-vous vraiment quitter l'éditeur ?",
 
 

@@ -46,7 +46,7 @@ if(isset($_POST['trial_id']) AND isset($_POST['trial_contents']))
 		catch(Exception $e)
 		{
 			header('HTTP/1.1 500 Internal Server Error'); // Give out server error
-			var_dump($e->getMessage());
+			echo $e->getMessage();
 			exit;
 		}
 	}

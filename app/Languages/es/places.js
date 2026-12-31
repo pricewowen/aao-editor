@@ -125,5 +125,6 @@
 "default_backgrounds_Ace Attorney 4/StudioMoninAncien1" : "Estudio Drew - pasado (Izquierda)",
 "default_backgrounds_Ace Attorney 4/StudioMoninAncien2" : "Estudio Drew - pasado (Derecha)",
 "default_backgrounds_Ace Attorney 4/StudioMoninAncienBureauVera" : "Estudio Drew - pasado - Escritorio de Vera",
-"default_backgrounds_Ace Attorney 4/StudioMoninBureauVera" : "Estudio Drew - presente - Escritorio de Vera"
+"default_backgrounds_Ace Attorney 4/StudioMoninBureauVera" : "Estudio Drew - presente - Escritorio de Vera",
+"default_backgrounds_Ace Attorney 4/AgenceWright": "Agencia de talentos Wright & Co"
 }

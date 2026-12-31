@@ -35,7 +35,7 @@ Modules.load(new Object({
 					document.getElementById('player-done').hidden = false;
 					setNodeTextContents(status, l('player_done'));
 				}, function(error){
-					var known = /^(export|player)_\w+$/.test(error.message);
+					var known = /^(export|player|error)_\w+$/.test(error.message);
 					addClass(status, 'error');
 					setNodeTextContents(status, (error.trial_title ? error.trial_title + ': ' : '')
 						+ (known ? l(error.message) : l('player_failed') + ' (' + error.message + ')'));

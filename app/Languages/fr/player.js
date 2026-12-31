@@ -2,7 +2,7 @@
 "not_loaded" : "Le procès n'a pas pu être chargé",
 "trial_edited_since_save" : "Le procès a été modifé depuis votre sauvegarde. Cela pourrait rendre le jeu incohérent.",
 "trial_doesnt_match_save" : "La sauvegarde que vous avez fourni provient d'un autre procès.",
-"tech_save_env_not_initialised" : "L'environnement de sauvegarde n'a pas été initialisé correctement. La sauvegarde est désactive. Merci de signaler le bug sur le forum en donnant un lien vers cette page.",
+"tech_save_env_not_initialised" : "L'environnement de sauvegarde n'a pas été initialisé correctement. La sauvegarde est désactive. Rechargez la page pour réessayer.",
 
 
 "start" : "Démarrer",
@@ -55,5 +55,6 @@
 "debug_frames" : "Messages",
 "show_frame" : "Surveiller un autre message",
 
-"text_engine_missing_closing_tag" : "Une balise de fermeture pour un effet de texte est manquante. Le jeu ne peut pas continuer."
+"text_engine_missing_closing_tag" : "Une balise de fermeture pour un effet de texte est manquante. Le jeu ne peut pas continuer.",
+"enter": "Valider"
 }

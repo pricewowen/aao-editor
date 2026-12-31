@@ -13,6 +13,32 @@ Modules.load(new Object({
 		Languages.requestFiles(['editor', 'offline'], function(){
 			var button = document.getElementById('import-start');
 			var input = document.getElementById('import-file');
+			var browse = document.getElementById('import-browse');
+			var picker = document.getElementById('import-picker');
+			
+			// The browser's own file picker is hidden, so show its file here
+			function showFileName()
+			{
+				setNodeTextContents(document.getElementById('import-file-name'), input.files.length ? input.files[0].name : l('import_no_file'));
+			}
+			registerEventHandler(input, 'change', showFileName, false);
+			registerEventHandler(browse, 'click', function(){
+				input.click();
+			}, false);
+			
+			// A file can also be dropped on it
+			registerEventHandler(picker, 'dragover', function(e){
+				e.preventDefault();
+			}, false);
+			registerEventHandler(picker, 'drop', function(e){
+				e.preventDefault();
+				if(!input.disabled && e.dataTransfer.files.length === 1)
+				{
+					input.files = e.dataTransfer.files;
+					showFileName();
+				}
+			}, false);
+			showFileName();
 			
 			registerEventHandler(button, 'click', function(){
 				if(input.files.length === 0)
@@ -21,16 +47,16 @@ Modules.load(new Object({
 					return;
 				}
 				
-				input.disabled = button.disabled = true;
+				input.disabled = browse.disabled = button.disabled = true;
 				document.getElementById('import-result').hidden = true;
 				window.addEventListener('beforeunload', warnBeforeLeaving);
 				importFile(input.files[0]).then(showImportResult, showImportError).then(function(){
 					window.removeEventListener('beforeunload', warnBeforeLeaving);
-					input.disabled = button.disabled = false;
+					input.disabled = browse.disabled = button.disabled = false;
 				});
 			}, false);
 			
-			button.disabled = false;
+			browse.disabled = button.disabled = false;
 		});
 	}
 }));

@@ -17,7 +17,7 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	
 	public static function decodeV5String($string)
 	{
-		$convmap = array(0x0, 0x2FFFF, 0, 0xFFFF);
+		$convmap = array(0x0, 0x10FFFF, 0, 0x1FFFFF);
 		
 		// In V5 Database, non ascii characters are encoded as HTML entities. Decode them.
 		$decoded_string = mb_decode_numericentity($string, $convmap, 'UTF-8');
@@ -29,7 +29,7 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	
 	public static function encodeV5String($string)
 	{
-		$convmap = array(0xFF, 0x2FFFF, 0, 0xFFFF);
+		$convmap = array(0xFF, 0x10FFFF, 0, 0x1FFFFF);
 		
 		$html_encoded_string = htmlentities($string, ENT_COMPAT, 'UTF-8');
 		$html_encoded_string = str_replace("'", '&apos;', $html_encoded_string);
@@ -181,7 +181,10 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 		
 		// Create backup by copying current trial file.
 		$new_file_path = $this->getBackupFilePath($file_type, $new_backup_date);
-		copy($this->getFilePath(), $new_file_path);
+		if(!@copy($this->getFilePath(), $new_file_path))
+		{
+			throw new Exception('error_file_read');
+		}
 		
 		// Update backup list and return new backup handler
 		$backups[$new_backup_date] = new TrialFileHandler($new_file_path, $this, true);
@@ -319,7 +322,8 @@ class TrialMetadataHandlerV5 extends TrialMetadataHandler
 	{
 		global $db;
 		
-		$filename = time() . '_' . md5(md5($author->getId() . $title) . time());
+		// Offline version: a random part, so that two trials made in the same second never share a file
+		$filename = time() . '_' . md5($title . bin2hex(random_bytes(16)));
 		
 		// Every column needs a value, including those only used by the website (released, collaborators, star).
 		$query = 'INSERT INTO ' . self::$DBV5_TRIALS_TABLE . '

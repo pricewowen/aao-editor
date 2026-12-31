@@ -27,6 +27,14 @@ Modules.load(new Object({
 
 //INDEPENDENT INSTRUCTIONS
 
+// A new row starts with the entry shown as selected
+function insertNewMusic(index)
+{
+	var row = createAndInsertDataRow('music', index);
+	row.path = createFormElement('default_music').getValue() || '';
+	row.loop_start = row.path in default_loop_start ? default_loop_start[row.path] : 0;
+}
+
 function getMusicRow(music_index)
 {
 	var music_data = trial_data.music[music_index];
@@ -45,7 +53,7 @@ function getMusicRow(music_index)
 	
 		registerEventHandler(insert_link, 'click', function()
 		{
-			createAndInsertDataRow('music', getRowIndexById('music', music_data.id));
+			insertNewMusic(getRowIndexById('music', music_data.id));
 			reInitCellSectionContent();
 		}, false);
 		outer_cell.appendChild(insert_link);
@@ -185,7 +193,7 @@ function getMusicInsertRow()
 	insert_link.setAttribute('data-locale-content', 'add_music');
 	
 	registerEventHandler(insert_link, 'click', function(){
-		createAndInsertDataRow('music');
+		insertNewMusic();
 		reInitCellSectionContent();
 	}, false);
 	

@@ -117,12 +117,12 @@ function preloadPlaceImages(place, img_container, imgOriginInfo)
 			
 	for(var j = 0; j < place.background_objects.length; j++) // Backgroud objects
 	{
-		preloadImage(getObjectDescriptor(place.background_objects[j], img_container).uri, img_container, `${imgOriginInfo}, Background object #${place.background_objects[j].id}`);
+		if(place.background_objects[j].image) preloadImage(getObjectDescriptor(place.background_objects[j], img_container).uri, img_container, `${imgOriginInfo}, Background object #${place.background_objects[j].id}`);
 	}
 	
 	for(var j = 0; j < place.foreground_objects.length; j++) // Backgroud objects
 	{
-		preloadImage(getObjectDescriptor(place.foreground_objects[j], img_container).uri, img_container, `${imgOriginInfo}, Foreground object #${place.foreground_objects[j].id}`);
+		if(place.foreground_objects[j].image) preloadImage(getObjectDescriptor(place.foreground_objects[j], img_container).uri, img_container, `${imgOriginInfo}, Foreground object #${place.foreground_objects[j].id}`);
 	}
 }
 

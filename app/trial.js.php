@@ -30,10 +30,11 @@ Modules.load(new Object({
 		extendObjectWithModel(initial_trial_data, trial_object_model);
 		Object.freeze(initial_trial_data);
 		
-		if('trialdata_diff' in _GET)
+		var unsaved_changes = getPlaytestChanges();
+		if(unsaved_changes)
 		{
-			// Handle trial data diff if given : apply it onto the trial data.
-			trial_data = patch(initial_trial_data, JSON.parse(_GET['trialdata_diff']));
+			// Playtesting unsaved changes : apply them onto the trial data.
+			trial_data = patch(initial_trial_data, JSON.parse(unsaved_changes));
 		}
 		else
 		{
@@ -46,6 +47,25 @@ Modules.load(new Object({
 
 //INDEPENDENT INSTRUCTIONS
 
+// Offline version: read the unsaved changes from the editor that opened this tab. They can be too long for an address.
+function getPlaytestChanges()
+{
+	if(!('playtest' in _GET))
+	{
+		return null;
+	}
+	
+	try
+	{
+		var editor = window.opener;
+		return editor._GET['trial_id'] == _GET['trial_id'] ? editor.getUnsavedChanges() : null;
+	}
+	catch(e)
+	{
+		// The editor was closed, or shows another page
+		return null;
+	}
+}
 
 //EXPORTED VARIABLES
 <?php
@@ -73,7 +93,18 @@ else
 		$trial_file = $trial->getTrialFile();
 	}
 	
-	if($trial_file == null)
+	// Offline version: nothing is loaded if another program holds the file, so it cannot be saved over.
+	$trial_contents = null;
+	if($trial_file != null)
+	{
+		try
+		{
+			$trial_contents = $trial_file->getTrialData();
+		}
+		catch(Exception $e) {}
+	}
+	
+	if($trial_contents === null)
 	{
 		echo 'var trial_information;';
 		echo 'var initial_trial_data;';
@@ -92,7 +123,8 @@ else
 			'can_read' => true,
 			'can_write' => $trial->canUserWriteContents(UserDataHandler::getCurrentUser()),
 			'last_edit_date' => $trial_file->getLastModificationDate(),
-			'format' => $trial_file->getFormat()
+			'format' => $trial_file->getFormat(),
+			'is_empty' => $trial_file->isEmpty()
 		);
 		
 		if($trial_file->getFilePath() != null)
@@ -101,7 +133,7 @@ else
 		}
 		
 		echo 'var trial_information = JSON.parse("' . escapeJSON(json_encode($trial_information)) . '");' . "\n";
-		echo 'var initial_trial_data = JSON.parse("' . escapeJSON($trial_file->getTrialData()) . '");';
+		echo 'var initial_trial_data = JSON.parse("' . escapeJSON($trial_contents) . '");';
 	}
 }
 //print_r($trial_file->query->getTrialData(TRIALDATA_AS_ARRAY));

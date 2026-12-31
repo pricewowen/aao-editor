@@ -45,8 +45,20 @@ if(isset($_GET['data']))
 	else
 	{
 		$file = $trial->getTrialFile();
-		$json = $file->getTrialData();
-		if(!is_array(json_decode($json, true)))
+		try
+		{
+			$json = $file->getTrialData();
+		}
+		catch(Exception $e)
+		{
+			$json = null;
+		}
+		
+		if($json === null)
+		{
+			$error = 'error_file_read';
+		}
+		elseif(!is_array(json_decode($json, true)))
 		{
 			$error = 'export_unreadable';
 		}

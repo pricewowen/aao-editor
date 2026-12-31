@@ -2,7 +2,7 @@
 "default_sounds_Avale" : "Expresiones|Gulp",
 "default_sounds_Awe" : "Expresiones|Oh no!",
 "default_sounds_Baffe" : "Expresiones|Azote",
-"default_sounds_Bourde" : "",
+"default_sounds_Bourde" : "Expresiones|Metedura de pata",
 "default_sounds_Bwaaah" : "Tribunal|Penalización",
 "default_sounds_ClacManfred" : "Expresiones|Chasquido",
 "default_sounds_Coup" : "Tribunal|Game Over",

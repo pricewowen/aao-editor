@@ -459,7 +459,7 @@ function runFrameActionAfter(frame_data, computed_parameters)
 				case 1:
 					// Action is to go to next part : just set target part to next and jump into next case.
 					
-					var part_list = trial_information.sequence.list;
+					var part_list = trial_information.sequence ? trial_information.sequence.list : [];
 					for(var i = 0; !target_part && i < part_list.length - 1; i++)
 					{
 						if(part_list[i].id == trial_information.id)
@@ -715,6 +715,10 @@ function runFrameActionAfter(frame_data, computed_parameters)
 			for(var i = 0; i < variables.length; i++)
 			{
 				var input = createFormElement(variables[i].var_type);
+				if(variables[i].var_password === 'true')
+				{
+					input.type = 'password';
+				}
 				
 				input_form.input_map[variables[i].var_name] = input;
 				input_form.appendChild(input);

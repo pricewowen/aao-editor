@@ -168,6 +168,15 @@ class TrialSequenceHandlerV5 extends TrialSequenceHandler
 	{
 		global $db;
 		
+		if($title === $this->getTitle())
+		{
+			return;
+		}
+		if(trim($title) === '')
+		{
+			throw new Exception('error_title_empty');
+		}
+		
 		$author_id = intval($this->author->getId());
 		
 		$future_sequence_id = TrialMetadataHandlerV5::getV5SequenceId($author_id, $this->lang, $title);
@@ -299,6 +308,11 @@ class TrialSequenceHandlerV5 extends TrialSequenceHandler
 		if(!is_array($trials) OR count($trials) == 0)
 		{
 			throw new Exception('error_tech_v5_sequence_empty');
+		}
+		
+		if(trim($title) === '')
+		{
+			throw new Exception('error_title_empty');
 		}
 		
 		$author_id = $author->getId();

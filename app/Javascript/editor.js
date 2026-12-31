@@ -34,7 +34,7 @@ Modules.load(new Object({
 		// Set warning before closing the editor.
 		registerEventHandler(window, 'beforeunload', function(e) {
 			var diff = getDiff(initial_trial_data, trial_data);
-			if(diff != null && !window.save_clicked)
+			if(diff != null && !window.trial_saved)
 			{
 				e.returnValue = l('editor_confirm_exit');
 				return l('editor_confirm_exit');
@@ -60,6 +60,13 @@ var previousScrollTop = -1;
 var closeTab = function(){};
 
 //EXPORTED FUNCTIONS
+
+// Returns the changes since the last save as a string, or null if there are none
+function getUnsavedChanges()
+{
+	var diff = getDiff(initial_trial_data, trial_data);
+	return diff == null ? null : JSON.stringify(diff);
+}
 
 //Initialise editor
 function editor_init()
@@ -113,19 +120,12 @@ function editor_init()
 		
 		registerEventHandler(document.getElementById('save'), 'click', function()
 		{
-			// Mark the save button as clicked, so we're not exiting the editor.
-			window.save_clicked = true;
 			saveTrial();
 		}, false);
 		registerEventHandler(document.getElementById('playtest'), 'click', function(){
-			// Playtest button forwards a diff of the changes to be playtested, if any.
-			var playtest_diff = getDiff(initial_trial_data, trial_data);
-			var playtest_diff_param = '';
-			if(playtest_diff != null)
-			{
-				playtest_diff_param = '&trialdata_diff=' + encodeURIComponent(JSON.stringify(playtest_diff));
-			}
-			window.open('player.php?trial_id=' + _GET['trial_id'] + playtest_diff_param + '&debug', 'playtest_tab');
+			// The playtest tab asks for the unsaved changes with getUnsavedChanges.
+			var playtest_param = getUnsavedChanges() ? '&playtest' : '';
+			window.open('player.php?trial_id=' + _GET['trial_id'] + playtest_param + '&debug', 'playtest_tab');
 		}, false);
 		
 		//open tab initially

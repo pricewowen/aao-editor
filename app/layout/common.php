@@ -86,7 +86,7 @@ function layout_header($stylesheets=array(), $main_script='simple_page')
 	</script>
 	<script type="text/javascript" src="bridge.js.php?main=<?php eu($main_script);?>" async="async"></script>
 </head>
-<body>
+<body class="site-page">
 	<header class="tall s<?php e(rand(1, 4)); ?>">
 		<h1 id="title"><img src="img/title_offline.svg" alt="<?php e(getCfg('site_name')); ?>" /></h1>
 		

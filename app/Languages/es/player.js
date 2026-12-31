@@ -55,6 +55,6 @@
 "debug_frames" : "Cuadros",
 "show_frame" : "Ver otro cuadro",
 
-"text_engine_missing_closing_tag" : "Falta una etiqueta de cierre para un efecto de texto. El juego no puede continuar."
-
+"text_engine_missing_closing_tag" : "Falta una etiqueta de cierre para un efecto de texto. El juego no puede continuar.",
+"enter": "Confirmar"
 }

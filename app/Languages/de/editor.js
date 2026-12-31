@@ -466,10 +466,11 @@
 
 "saving_requires_conversion" : "WARNUNG: Du bist gerade im Begriff, deinen Fall im AAOv6-Format abzuspeichern.\n\nDiese Konvertierung kann nicht rückgängig gemacht werden: dieser Fall kann nicht mehr mit der AAOv5-Engine bearbeitet oder gespielt werden.",
 "saving_denied" : "Speichern fehlgeschlagen: Du hast nicht die nötigen Rechte, um diesen Fall zu speichern.",
-"saving_bad_request" : "Speichern fehlgeschlagen: Der Server hat ungültige Daten erhalten. Bitte versuche es noch einmal.\nWenn dieses Problem weiterhin besteht, bitte melde Dich mit untenstehenden Informationen im Forum:",
-"saving_failed" : "Speichern aus einem unbekannten Grund fehlgeschlagen.\nWenn dieses Problem weiterhin besteht, bitte melde Dich im Forum.",
+"saving_bad_request" : "Speichern fehlgeschlagen: Der Server hat ungültige Daten erhalten. Bitte versuche es noch einmal.\nWenn dieses Problem weiterhin besteht, können die folgenden Informationen helfen, die Ursache zu finden:",
+"saving_failed" : "Speichern aus einem unbekannten Grund fehlgeschlagen.\nWenn dieses Problem weiterhin besteht, prüfe, ob auf dem Datenträger Platz frei ist und kein anderes Programm den Ordner trials verwendet.",
 "editor_confirm_exit" : "In deinem Fall gibt es ungespeicherte Änderungen. Möchtest Du den Editor wirklich verlassen?",
 
 
-"not_loaded" : "Der Fall konnte nicht geladen werden"
+"not_loaded" : "Der Fall konnte nicht geladen werden",
+"music_row_fadeout": "Ausblenden"
 }

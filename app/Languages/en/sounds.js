@@ -2,7 +2,7 @@
 "default_sounds_Avale" : "Speaking expressions|Gulp",
 "default_sounds_Awe" : "Speaking expressions|Oh no!",
 "default_sounds_Baffe" : "Speaking expressions|Slap",
-"default_sounds_Bourde" : "",
+"default_sounds_Bourde" : "Speaking expressions|Blunder",
 "default_sounds_Bwaaah" : "Court|Penalty",
 "default_sounds_ClacManfred" : "Speaking expressions|Snapping fingers",
 "default_sounds_Coup" : "Court|Game Over",

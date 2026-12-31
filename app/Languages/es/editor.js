@@ -466,8 +466,8 @@
 
 "saving_requires_conversion" : "AVISO: vas a guardar tu caso en el formato AAOV6.\n\nEsta conversión es de un sólo sentido: ya no se podrá editar ni jugar éste caso bajo el motor AAOV5.",
 "saving_denied" : "Error al guardar: no tiene permiso para guardar éste caso",
-"saving_bad_request" : "Error al guardar: el servidor recibió datos erróneos. Inténtelo de nuevo.\nSi el problema persiste, infórmenos de éste error en los foros, dándonos también ésta información:",
-"saving_failed" : "Error al guardar por un error desconocido. Inténtelo de nuevo.\nSi el problema persiste, infórmenos de éste error en los foros.",
+"saving_bad_request" : "Error al guardar: el servidor recibió datos erróneos. Inténtelo de nuevo.\nSi el problema persiste, esta información puede ayudar a encontrar la causa:",
+"saving_failed" : "Error al guardar por un error desconocido. Inténtelo de nuevo.\nSi el problema persiste, compruebe que queda espacio en el disco y que ningún otro programa está usando la carpeta trials.",
 "editor_confirm_exit" : "Hay cambios en tu caso que no estan guardados. Eres seguro que quieres quitar el editor ?",
 
 

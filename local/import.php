@@ -133,11 +133,6 @@ function runImportStep($action, $files_dir)
 				$language = $author->getLanguage();
 			}
 			
-			// Two trials with the same title made in the same second would share a file
-			while(file_exists(getCfg('trialdata_dir') . time() . '_' . md5(md5($author->getId() . $title) . time()) . '.txt'))
-			{
-				usleep(100000);
-			}
 			TrialMetadataHandler::create($author, $title, $language);
 			$row = $db->sql_fetchrow($db->sql_query('SELECT last_insert_rowid() AS id'));
 			file_put_contents($folder . 'import.log', $row['id'] . "\n", FILE_APPEND);
@@ -249,10 +244,12 @@ layout_managerTabs('import_title');
 	</ul>
 	<p><?php el('import_new'); ?></p>
 	
-	<label>
+	<p id="import-picker">
 		<?php el('import_choose'); ?>
-		<input type="file" id="import-file" accept=".aaocase,.zip,.txt" />
-	</label>
+		<button type="button" id="import-browse" aria-describedby="import-file-name" disabled="disabled"><?php el('import_browse'); ?></button>
+		<span id="import-file-name" role="status"><?php el('import_no_file'); ?></span>
+		<input type="file" id="import-file" accept=".aaocase,.zip,.txt" hidden="hidden" />
+	</p>
 	
 	<div class="centered">
 		<button id="import-start" class="big" disabled="disabled"><?php el('import_start'); ?></button>

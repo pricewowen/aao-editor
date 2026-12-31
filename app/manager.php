@@ -239,7 +239,7 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 			
 			<label>
 				<?php el('trial_title');?>
-				<input type="text" name="trial_title" value="" />
+				<input type="text" name="trial_title" value="" required="required" />
 			</label>
 			
 			<label>
@@ -275,7 +275,7 @@ layoutStructuredTrialList(buildStructuredTrialList($user_author_trials));
 			
 			<label>
 				<?php el('sequence_title');?>
-				<input type="text" name="sequence_title" value="" />
+				<input type="text" name="sequence_title" value="" required="required" />
 			</label>
 			
 			<label>
@@ -331,7 +331,7 @@ if(isset($_GET['edit_sequence_id']))
 		
 		<label>
 			<?php el('sequence_title');?>
-			<input type="text" name="operations[setTitle]" value="<?php e($sequence->getTitle()); ?>" />
+			<input type="text" name="operations[setTitle]" value="<?php e($sequence->getTitle()); ?>" required="required" />
 		</label>
 		
 		<input type="submit" class="big" value="<?php el('save');?>" />
@@ -351,7 +351,7 @@ if(isset($_GET['edit_sequence_id']))
 
 			<a class="button" href="<?php echoDbOpEditSequenceUrl($sequence); ?>&amp;operations[moveUpEltAt]=<?php e($position); ?>">↑</a>
 			<a class="button" href="<?php echoDbOpEditSequenceUrl($sequence); ?>&amp;operations[moveDownEltAt]=<?php e($position); ?>">↓</a>
-			<a class="button" href="<?php echoDbOpEditSequenceUrl($sequence); ?>&amp;operations[removeEltAt]=<?php e($position); ?>">×</a>
+			<a class="button" data-confirm="confirm_remove_from_series" href="<?php echoDbOpEditSequenceUrl($sequence); ?>&amp;operations[removeEltAt]=<?php e($position); ?>">×</a>
 		</li>
 <?php
 		}
@@ -425,7 +425,7 @@ if(isset($_GET['edit_trial_id']))
 		
 		<label>
 			<?php el('trial_title');?>
-			<input type="text" name="operations[setTitle]" value="<?php e($trial->getTitle()); ?>" />
+			<input type="text" name="operations[setTitle]" value="<?php e($trial->getTitle()); ?>" required="required" />
 		</label>
 			
 		<label>
@@ -486,7 +486,7 @@ if(isset($_GET['edit_trial_id']))
 ?>		<li>
 			<?php e(date("d/m/Y - H:i", $date)); ?> 
 			<a href="editor.php?trial_id=<?php eu($trial->getId());?>&amp;trial_backup_type=manual&amp;trial_backup_date=<?php eu($date);?>" class="edit button"><?php el('open_editor'); ?></a>
-			<a href="<?php echoDbOpDeleteBackupUrl($trial, $date); ?>" class="delete button">×</a>
+			<a href="<?php echoDbOpDeleteBackupUrl($trial, $date); ?>" class="delete button" data-confirm="confirm_delete">×</a>
 		</li>
 <?php
 			}

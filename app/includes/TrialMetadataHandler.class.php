@@ -71,6 +71,11 @@ abstract class TrialMetadataHandler extends SequenceElement
 			throw new Exception('error_perms_trial_create_someone_else');
 		}
 		
+		if(trim($title) === '')
+		{
+			throw new Exception('error_title_empty');
+		}
+		
 		TrialMetadataHandlerV5::create($author, $title, $language);
 	}
 	
@@ -246,6 +251,11 @@ abstract class TrialMetadataHandler extends SequenceElement
 		if($title == $this->getTitle())
 		{
 			return;
+		}
+		
+		if(trim($title) === '')
+		{
+			throw new Exception('error_title_empty');
 		}
 		
 		$this->updates['title'] = $title;

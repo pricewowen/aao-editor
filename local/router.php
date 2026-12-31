@@ -63,4 +63,12 @@ if (!is_file($_SERVER['DOCUMENT_ROOT'] . $path)) {
 	http_response_code(404);
 	exit('Not found');
 }
+// PHP's server cannot switch to a folder with an accent in its path on Windows, so do it here for every page.
+if (substr($path, -4) === '.php') {
+	$page = dirname(__DIR__) . '/app' . $path;
+	unset($host, $own, $from, $path, $writes, $match);
+	chdir(dirname($page));
+	require $page;
+	exit;
+}
 return false;

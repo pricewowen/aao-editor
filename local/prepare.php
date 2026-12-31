@@ -18,6 +18,24 @@ if (!file_exists("$trials/trials.sqlite")) {
 	copy(__DIR__ . '/empty-trials.sqlite', "$trials/trials.sqlite") || exit(1);
 }
 
+// An empty or damaged database must not be used or backed up.
+try {
+	$db = new SQLite3("$trials/trials.sqlite", SQLITE3_OPEN_READWRITE);
+	$db->enableExceptions(true);
+	$db->busyTimeout(5000);
+	$db->querySingle('SELECT COUNT(*) FROM phpbb_users');
+	$db->querySingle('SELECT COUNT(*) FROM liste_proces');
+	$intact = $db->querySingle('PRAGMA quick_check') === 'ok';
+	$db->close();
+} catch (Exception $e) {
+	$intact = false;
+}
+if (!$intact) {
+	fwrite(STDERR, "trials\\trials.sqlite is empty or damaged, so the editor did not start.\n"
+		. "Copy the files of the newest folder in backups into trials, then start again.\n");
+	exit(1);
+}
+
 // Files of imported cases can be large but never change, so one copy is kept for all backups.
 // A folder that still has its import.log belongs to an import that did not finish.
 foreach (glob("$trials/files/*", GLOB_ONLYDIR) as $folder) {

@@ -35,6 +35,8 @@
 	"import_type_text": "Les données d'un procès (.txt), téléchargées avec Exporter vers Ace Attorney Online ou conservées dans trials/deleted.",
 	"import_new": "Tout est ajouté sous forme de nouveaux procès. Ceux que vous avez déjà ne changent pas.",
 	"import_choose": "Fichier à importer",
+	"import_browse": "Choisir un fichier",
+	"import_no_file": "Aucun fichier choisi",
 	"import_start": "Importer",
 	"import_reading": "Lecture du fichier...",
 	"import_links": "Recherche des liens d'origine...",
@@ -77,5 +79,14 @@
 	"export_jumps_title": "Passages à un autre procès",
 	"player_missing_title": "Fichiers manquants",
 	"import_added": "Procès ajoutés",
-	"confirm_delete_trial": "Voulez-vous vraiment supprimer ce procès ? Une copie est conservée dans trials/deleted. Pour le récupérer, utilisez Importer."
+	"confirm_delete_trial": "Voulez-vous vraiment supprimer ce procès ? Une copie est conservée dans trials/deleted. Pour le récupérer, utilisez Importer.",
+	"saving_not_running": "Non sauvegardé : l'éditeur ne fonctionne plus. Gardez cette page ouverte, relancez Start Editor.bat, puis sauvegardez.",
+	"error_title_empty": "Saisissez un titre.",
+	"error_file_read": "Le fichier du procès n'a pas pu être lu. Un autre programme l'utilise peut-être. Réessayez dans un instant.",
+	"confirm_remove_from_series": "Retirer ce procès de la série ? Le procès lui-même est conservé.",
+	"default_pose": "Pose <number>",
+	"default_sounds": "Sons par défaut",
+	"expand": "Ouvrir",
+	"collapse": "Fermer",
+	"default_backgrounds_Ace Attorney Investigations 1/Courtroom": "Tribunal"
 }

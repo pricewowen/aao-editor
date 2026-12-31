@@ -2,7 +2,7 @@
 "default_sounds_Avale" : "Sprachemotionen|Gulp",
 "default_sounds_Awe" : "Sprachemotionen|Oh nein!",
 "default_sounds_Baffe" : "Sprachemotionen|Ohrfeige",
-"default_sounds_Bourde" : "",
+"default_sounds_Bourde" : "Sprachemotionen|Patzer",
 "default_sounds_Bwaaah" : "Gericht|Strafe",
 "default_sounds_ClacManfred" : "Sprachemotionen|Fingerschnipsen",
 "default_sounds_Coup" : "Gericht|Game Over",

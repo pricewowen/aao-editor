@@ -17,7 +17,14 @@ Modules.load(new Object({
 A preset frame is a frame data row with arbitrary content (and a null id) that can be inserted instead of an empty frame where needed.
 The frame ID will be set at insertion time.
 */
+// Offline version: kept in this tab, so that they survive a save or a reload.
 var preset_frames = [];
+var preset_frames_key = 'preset_frames_' + _GET['trial_id'];
+try
+{
+	preset_frames = JSON.parse(window.sessionStorage.getItem(preset_frames_key)) || [];
+}
+catch(e) {}
 
 //EXPORTED VARIABLES
 
@@ -353,6 +360,11 @@ function makeBlockInsert(row)
 						var new_preset = objClone(new_frame_data);
 						new_preset.id = null;
 						preset_frames.push(new_preset);
+						try
+						{
+							window.sessionStorage.setItem(preset_frames_key, JSON.stringify(preset_frames));
+						}
+						catch(e) {}
 						
 						refreshDisplayedRows();
 						

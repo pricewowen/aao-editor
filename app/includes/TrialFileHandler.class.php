@@ -49,6 +49,12 @@ class TrialFileHandler
 		return filemtime($this->file_path);
 	}
 	
+	// A new trial has nothing in its file until it is saved for the first time
+	public function isEmpty()
+	{
+		return filesize($this->file_path) === 0;
+	}
+	
 	public function getFormat()
 	{
 		$this->setFormattingDecoder();
@@ -68,7 +74,20 @@ class TrialFileHandler
 			throw new Exception('error_perms_file_edit');
 		}
 		
-		file_put_contents($this->file_path, $contents);
+		// Offline version: write next to the file, then swap, so that a failed save never damages the trial.
+		$new_path = $this->file_path . '.new';
+		$saved = @file_put_contents($new_path, $contents) === strlen($contents);
+		for($try = 0; $saved AND !@rename($new_path, $this->file_path); $try++)
+		{
+			// OneDrive or antivirus can hold the file for a moment.
+			$saved = $try < 5;
+			usleep(200000);
+		}
+		if(!$saved)
+		{
+			@unlink($new_path);
+			throw new Exception('error_file_write');
+		}
 		
 		// Reset formatting handler so that it be re-determined for the new file contents.
 		$this->format = null;
@@ -96,7 +115,11 @@ class TrialFileHandler
 			return;
 		}
 		
-		$file = fopen($this->file_path, 'r');
+		$file = @fopen($this->file_path, 'r');
+		if(!$file)
+		{
+			throw new Exception('error_file_read');
+		}
 		$firstline = fgets($file);
 		fclose($file);
 		
